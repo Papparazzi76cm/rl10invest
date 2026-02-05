@@ -179,36 +179,38 @@ export function ImageGallerySection() {
 
         {/* Lightbox Dialog */}
         <Dialog open={selectedImage !== null} onOpenChange={() => setSelectedImage(null)}>
-          <DialogContent className="w-[95vw] max-w-4xl p-0 bg-background/95 backdrop-blur-sm border-none">
+          <DialogContent className="w-[90vw] max-w-4xl p-2 sm:p-4 bg-background/95 backdrop-blur-sm border-none overflow-hidden">
             {selectedImage !== null && (
-              <Carousel 
-                className="w-full"
-                opts={{ startIndex: selectedImage }}
-              >
-                <CarouselContent>
-                  {galleryImages.map((image, index) => (
-                    <CarouselItem key={index}>
-                      <div className="p-2 sm:p-4">
-                        <AspectRatio ratio={4/3} className="sm:aspect-video">
-                          <img 
-                            src={image.src} 
-                            alt={image.alt}
-                            className="w-full h-full object-contain rounded-lg"
-                          />
-                        </AspectRatio>
-                        <p className="text-center text-foreground mt-3 font-serif text-lg sm:text-xl">
-                          {image.caption}
-                        </p>
-                        <p className="text-center text-muted-foreground mt-1 text-xs sm:text-sm px-2">
-                          {image.alt}
-                        </p>
-                      </div>
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-                <CarouselPrevious className="left-1 sm:left-4 h-8 w-8 sm:h-10 sm:w-10" />
-                <CarouselNext className="right-1 sm:right-4 h-8 w-8 sm:h-10 sm:w-10" />
-              </Carousel>
+              <div className="w-full overflow-hidden">
+                <Carousel 
+                  className="w-full"
+                  opts={{ startIndex: selectedImage }}
+                >
+                  <CarouselContent className="ml-0">
+                    {galleryImages.map((image, index) => (
+                      <CarouselItem key={index} className="pl-0">
+                        <div className="flex flex-col items-center">
+                          <div className="w-full max-h-[60vh] flex items-center justify-center">
+                            <img 
+                              src={image.src} 
+                              alt={image.alt}
+                              className="max-w-full max-h-[60vh] object-contain rounded-lg"
+                            />
+                          </div>
+                          <p className="text-center text-foreground mt-3 font-serif text-base sm:text-xl">
+                            {image.caption}
+                          </p>
+                          <p className="text-center text-muted-foreground mt-1 text-xs sm:text-sm px-2 line-clamp-2">
+                            {image.alt}
+                          </p>
+                        </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                  <CarouselPrevious className="-left-2 sm:left-2 h-8 w-8" />
+                  <CarouselNext className="-right-2 sm:right-2 h-8 w-8" />
+                </Carousel>
+              </div>
             )}
           </DialogContent>
         </Dialog>
