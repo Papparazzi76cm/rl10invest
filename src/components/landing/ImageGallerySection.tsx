@@ -17,6 +17,12 @@ import terraceCoffee from "@/assets/terrace-coffee.jpg";
 import terraceBbq from "@/assets/terrace-bbq.jpg";
 import terraceDining from "@/assets/terrace-dining.jpg";
 import terraceViews from "@/assets/terrace-views.jpg";
+import seaViews from "@/assets/sea-views.jpg";
+import bathroom from "@/assets/bathroom.jpg";
+import terraceGames from "@/assets/terrace-games.jpg";
+import entranceHallway from "@/assets/entrance-hallway.jpg";
+import livingSofa from "@/assets/living-sofa.jpg";
+import bedroomMain from "@/assets/bedroom-main.jpg";
 
 const galleryImages = [
   {
@@ -25,9 +31,19 @@ const galleryImages = [
     caption: "Terraza privada con pérgola"
   },
   {
-    src: interiorLiving,
-    alt: "Salón luminoso con escalera de caracol, cocina equipada y decoración mediterránea",
-    caption: "Salón con escalera de caracol"
+    src: seaViews,
+    alt: "Vistas panorámicas al mar Mediterráneo desde el ático",
+    caption: "Vistas al Mediterráneo"
+  },
+  {
+    src: livingSofa,
+    alt: "Salón acogedor con sofá azul, cojines coloridos y escalera de caracol",
+    caption: "Salón con sofá cama"
+  },
+  {
+    src: bedroomMain,
+    alt: "Dormitorio principal con cama doble, decoración mediterránea y ventana azul",
+    caption: "Dormitorio principal"
   },
   {
     src: poolArea,
@@ -40,19 +56,39 @@ const galleryImages = [
     caption: "Zonas comunes del complejo"
   },
   {
-    src: interiorBedroom,
-    alt: "Dormitorio moderno con decoración marina y luz natural",
-    caption: "Dormitorio acogedor"
+    src: bathroom,
+    alt: "Baño moderno con acabados en mármol y diseño luminoso",
+    caption: "Baño completo"
   },
   {
-    src: terraceCoffee,
-    alt: "Terraza con mesa azul preparada para desayuno con vistas",
-    caption: "Desayuno en la terraza"
+    src: interiorLiving,
+    alt: "Vista del salón con escalera de caracol y cocina equipada",
+    caption: "Salón con escalera"
+  },
+  {
+    src: terraceGames,
+    alt: "Terraza con mesa de juegos, columpio y tumbonas",
+    caption: "Terraza para disfrutar"
   },
   {
     src: terraceBbq,
     alt: "Zona de barbacoa en la terraza privada del ático",
     caption: "Barbacoa privada"
+  },
+  {
+    src: entranceHallway,
+    alt: "Entrada del ático con decoración original y vistas al salón",
+    caption: "Entrada con encanto"
+  },
+  {
+    src: interiorBedroom,
+    alt: "Segundo dormitorio moderno con decoración marina",
+    caption: "Segundo dormitorio"
+  },
+  {
+    src: terraceCoffee,
+    alt: "Terraza con mesa azul preparada para desayuno con vistas",
+    caption: "Desayuno en la terraza"
   },
   {
     src: terraceDining,
@@ -86,8 +122,8 @@ export function ImageGallerySection() {
           </p>
         </div>
 
-        {/* Desktop Grid Gallery */}
-        <div className="hidden md:grid grid-cols-3 gap-4">
+        {/* Desktop Grid Gallery - 5 columns for 15 images */}
+        <div className="hidden md:grid grid-cols-5 gap-3">
           {galleryImages.map((image, index) => (
             <div 
               key={index}
@@ -101,7 +137,7 @@ export function ImageGallerySection() {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/40 transition-colors duration-300 flex items-end">
-                  <p className="text-primary-foreground p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300 font-medium text-sm">
+                  <p className="text-primary-foreground p-2 translate-y-full group-hover:translate-y-0 transition-transform duration-300 font-medium text-xs">
                     {image.caption}
                   </p>
                 </div>
