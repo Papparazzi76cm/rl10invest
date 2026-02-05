@@ -8,55 +8,61 @@ import {
   CarouselPrevious 
 } from "@/components/ui/carousel";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import penthouseImage from "@/assets/penthouse-terrace.jpg";
-import beachImage from "@/assets/beach-benalmadena.jpg";
-import heroImage from "@/assets/hero-costa-del-sol.jpg";
+import terraceMain from "@/assets/terrace-main.jpg";
+import poolArea from "@/assets/pool-area.jpg";
+import poolComplex from "@/assets/pool-complex.jpg";
 import interiorLiving from "@/assets/interior-living.jpg";
 import interiorBedroom from "@/assets/interior-bedroom.jpg";
-import interiorKitchen from "@/assets/interior-kitchen.jpg";
-import poolArea from "@/assets/pool-area.jpg";
-import gardensCommon from "@/assets/gardens-common.jpg";
+import terraceCoffee from "@/assets/terrace-coffee.jpg";
+import terraceBbq from "@/assets/terrace-bbq.jpg";
+import terraceDining from "@/assets/terrace-dining.jpg";
+import terraceViews from "@/assets/terrace-views.jpg";
 
 const galleryImages = [
   {
-    src: penthouseImage,
-    alt: "Terraza de ático con vistas panorámicas al Mediterráneo",
-    caption: "Terrazas privadas con vistas"
+    src: terraceMain,
+    alt: "Amplia terraza privada con pérgola azul, columpio y zona de comedor",
+    caption: "Terraza privada con pérgola"
   },
   {
     src: interiorLiving,
-    alt: "Salón luminoso con vistas al mar, mobiliario moderno y decoración mediterránea",
-    caption: "Salón con vistas al mar"
-  },
-  {
-    src: interiorBedroom,
-    alt: "Dormitorio principal con acceso a terraza y vistas costeras",
-    caption: "Dormitorio con terraza"
+    alt: "Salón luminoso con escalera de caracol, cocina equipada y decoración mediterránea",
+    caption: "Salón con escalera de caracol"
   },
   {
     src: poolArea,
-    alt: "Piscina comunitaria con tumbonas y palmeras en Residencial Los Patos",
+    alt: "Piscina comunitaria circular con palmeras en Residencial Los Patos",
     caption: "Piscina comunitaria"
   },
   {
-    src: interiorKitchen,
-    alt: "Cocina moderna completamente equipada para huéspedes",
-    caption: "Cocina totalmente equipada"
+    src: poolComplex,
+    alt: "Piscina grande del complejo con vistas al edificio y jardines",
+    caption: "Zonas comunes del complejo"
   },
   {
-    src: gardensCommon,
-    alt: "Jardines tropicales y zonas comunes del complejo residencial",
-    caption: "Jardines y zonas comunes"
+    src: interiorBedroom,
+    alt: "Dormitorio moderno con decoración marina y luz natural",
+    caption: "Dormitorio acogedor"
   },
   {
-    src: beachImage,
-    alt: "Playa de Benalmádena a 200 metros del complejo",
-    caption: "Playa a 200 metros"
+    src: terraceCoffee,
+    alt: "Terraza con mesa azul preparada para desayuno con vistas",
+    caption: "Desayuno en la terraza"
   },
   {
-    src: heroImage,
-    alt: "Vista aérea de la Costa del Sol y Benalmádena",
-    caption: "Costa del Sol, Benalmádena"
+    src: terraceBbq,
+    alt: "Zona de barbacoa en la terraza privada del ático",
+    caption: "Barbacoa privada"
+  },
+  {
+    src: terraceDining,
+    alt: "Zona de comedor exterior con columpio y decoración mediterránea",
+    caption: "Comedor exterior"
+  },
+  {
+    src: terraceViews,
+    alt: "Vistas panorámicas desde la terraza hacia Benalmádena",
+    caption: "Vistas desde la terraza"
   }
 ];
 
@@ -81,7 +87,7 @@ export function ImageGallerySection() {
         </div>
 
         {/* Desktop Grid Gallery */}
-        <div className="hidden md:grid grid-cols-4 gap-4">
+        <div className="hidden md:grid grid-cols-3 gap-4">
           {galleryImages.map((image, index) => (
             <div 
               key={index}
