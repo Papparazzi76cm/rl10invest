@@ -3,6 +3,7 @@ import { Header } from "@/components/landing/Header";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { OpportunitySection } from "@/components/landing/OpportunitySection";
 import { AssetsSection } from "@/components/landing/AssetsSection";
+import { ImageGallerySection } from "@/components/landing/ImageGallerySection";
 import { BusinessSection } from "@/components/landing/BusinessSection";
 import { FinancialSection } from "@/components/landing/FinancialSection";
 import { LocationSection } from "@/components/landing/LocationSection";
@@ -34,6 +35,7 @@ const Index = () => {
         />
         <OpportunitySection />
         <AssetsSection />
+        <ImageGallerySection />
         <BusinessSection />
         <FinancialSection />
         <LocationSection />
