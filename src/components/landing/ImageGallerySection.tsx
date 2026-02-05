@@ -179,7 +179,7 @@ export function ImageGallerySection() {
 
         {/* Lightbox Dialog */}
         <Dialog open={selectedImage !== null} onOpenChange={() => setSelectedImage(null)}>
-          <DialogContent className="max-w-4xl p-0 bg-background/95 backdrop-blur-sm border-none">
+          <DialogContent className="w-[95vw] max-w-4xl p-0 bg-background/95 backdrop-blur-sm border-none">
             {selectedImage !== null && (
               <Carousel 
                 className="w-full"
@@ -188,26 +188,26 @@ export function ImageGallerySection() {
                 <CarouselContent>
                   {galleryImages.map((image, index) => (
                     <CarouselItem key={index}>
-                      <div className="p-4">
-                        <AspectRatio ratio={16/9}>
+                      <div className="p-2 sm:p-4">
+                        <AspectRatio ratio={4/3} className="sm:aspect-video">
                           <img 
                             src={image.src} 
                             alt={image.alt}
                             className="w-full h-full object-contain rounded-lg"
                           />
                         </AspectRatio>
-                        <p className="text-center text-foreground mt-4 font-serif text-xl">
+                        <p className="text-center text-foreground mt-3 font-serif text-lg sm:text-xl">
                           {image.caption}
                         </p>
-                        <p className="text-center text-muted-foreground mt-2 text-sm">
+                        <p className="text-center text-muted-foreground mt-1 text-xs sm:text-sm px-2">
                           {image.alt}
                         </p>
                       </div>
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                <CarouselPrevious className="left-4" />
-                <CarouselNext className="right-4" />
+                <CarouselPrevious className="left-1 sm:left-4 h-8 w-8 sm:h-10 sm:w-10" />
+                <CarouselNext className="right-1 sm:right-4 h-8 w-8 sm:h-10 sm:w-10" />
               </Carousel>
             )}
           </DialogContent>
