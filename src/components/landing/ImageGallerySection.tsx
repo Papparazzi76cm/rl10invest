@@ -11,37 +11,52 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import penthouseImage from "@/assets/penthouse-terrace.jpg";
 import beachImage from "@/assets/beach-benalmadena.jpg";
 import heroImage from "@/assets/hero-costa-del-sol.jpg";
+import interiorLiving from "@/assets/interior-living.jpg";
+import interiorBedroom from "@/assets/interior-bedroom.jpg";
+import interiorKitchen from "@/assets/interior-kitchen.jpg";
+import poolArea from "@/assets/pool-area.jpg";
+import gardensCommon from "@/assets/gardens-common.jpg";
 
 const galleryImages = [
   {
     src: penthouseImage,
     alt: "Terraza de ático con vistas panorámicas al Mediterráneo",
-    caption: "Amplias terrazas privadas"
+    caption: "Terrazas privadas con vistas"
+  },
+  {
+    src: interiorLiving,
+    alt: "Salón luminoso con vistas al mar, mobiliario moderno y decoración mediterránea",
+    caption: "Salón con vistas al mar"
+  },
+  {
+    src: interiorBedroom,
+    alt: "Dormitorio principal con acceso a terraza y vistas costeras",
+    caption: "Dormitorio con terraza"
+  },
+  {
+    src: poolArea,
+    alt: "Piscina comunitaria con tumbonas y palmeras en Residencial Los Patos",
+    caption: "Piscina comunitaria"
+  },
+  {
+    src: interiorKitchen,
+    alt: "Cocina moderna completamente equipada para huéspedes",
+    caption: "Cocina totalmente equipada"
+  },
+  {
+    src: gardensCommon,
+    alt: "Jardines tropicales y zonas comunes del complejo residencial",
+    caption: "Jardines y zonas comunes"
   },
   {
     src: beachImage,
     alt: "Playa de Benalmádena a 200 metros del complejo",
-    caption: "A 200 metros de la playa"
+    caption: "Playa a 200 metros"
   },
   {
     src: heroImage,
-    alt: "Vista aérea de la Costa del Sol",
+    alt: "Vista aérea de la Costa del Sol y Benalmádena",
     caption: "Costa del Sol, Benalmádena"
-  },
-  {
-    src: penthouseImage,
-    alt: "Interior de ático amueblado y equipado",
-    caption: "Completamente amueblado"
-  },
-  {
-    src: beachImage,
-    alt: "Paseo marítimo de Benalmádena",
-    caption: "Entorno privilegiado"
-  },
-  {
-    src: heroImage,
-    alt: "Residencial Los Patos, complejo consolidado",
-    caption: "Residencial Los Patos"
   }
 ];
 
@@ -60,13 +75,13 @@ export function ImageGallerySection() {
             Conoce la propiedad
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Explora los espacios, las vistas y el entorno privilegiado de esta 
+            Explora los interiores, las zonas comunes y el entorno privilegiado de esta 
             oportunidad de inversión única en la Costa del Sol.
           </p>
         </div>
 
         {/* Desktop Grid Gallery */}
-        <div className="hidden md:grid grid-cols-3 gap-4">
+        <div className="hidden md:grid grid-cols-4 gap-4">
           {galleryImages.map((image, index) => (
             <div 
               key={index}
@@ -80,7 +95,7 @@ export function ImageGallerySection() {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/40 transition-colors duration-300 flex items-end">
-                  <p className="text-primary-foreground p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 font-medium">
+                  <p className="text-primary-foreground p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300 font-medium text-sm">
                     {image.caption}
                   </p>
                 </div>
