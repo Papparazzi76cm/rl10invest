@@ -1,5 +1,5 @@
 import { Building2, Warehouse, Car, Sun } from "lucide-react";
-import penthouseImage from "@/assets/penthouse-terrace.jpg";
+import penthouseImage from "@/assets/terrace-main.jpg";
 
 export function AssetsSection() {
   const assets = [
