@@ -14,7 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      investor_leads: {
+        Row: {
+          accept_nda: boolean
+          apellidos: string
+          created_at: string
+          email: string
+          id: string
+          mensaje: string | null
+          nombre: string
+          perfil_inversor: string | null
+          telefono: string
+          variant: string
+        }
+        Insert: {
+          accept_nda?: boolean
+          apellidos: string
+          created_at?: string
+          email: string
+          id?: string
+          mensaje?: string | null
+          nombre: string
+          perfil_inversor?: string | null
+          telefono: string
+          variant: string
+        }
+        Update: {
+          accept_nda?: boolean
+          apellidos?: string
+          created_at?: string
+          email?: string
+          id?: string
+          mensaje?: string | null
+          nombre?: string
+          perfil_inversor?: string | null
+          telefono?: string
+          variant?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
