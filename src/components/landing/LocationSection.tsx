@@ -1,5 +1,5 @@
 import { MapPin, Waves, Plane, Sun } from "lucide-react";
-import beachImage from "@/assets/beach-benalmadena.jpg";
+import castilloImage from "@/assets/castillo-benalmadena.jpg";
 import { ScrollReveal } from "@/hooks/useScrollReveal";
 
 export function LocationSection() {
@@ -66,8 +66,8 @@ export function LocationSection() {
           <ScrollReveal animation="fade-left" delay={200}>
             <div className="relative rounded-lg overflow-hidden shadow-elevated img-zoom">
               <img 
-                src={beachImage} 
-                alt="Playa de Benalmádena, Costa del Sol" 
+                src={castilloImage} 
+                alt="Castillo Bil-Bil, Benalmádena"
                 className="w-full h-[400px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent" />
