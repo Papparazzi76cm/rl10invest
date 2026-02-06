@@ -164,4 +164,69 @@
   .container-narrow {
     @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8;
   }
+
+  /* Interactive animations */
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  .hover-lift:hover {
+    @apply -translate-y-1 shadow-elevated;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300;
+  }
+  .hover-glow:hover {
+    box-shadow: 0 0 30px -5px hsl(var(--primary) / 0.3);
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .hover-scale:hover {
+    @apply scale-105;
+  }
+
+  .btn-pulse {
+    @apply relative overflow-hidden;
+  }
+  .btn-pulse::after {
+    content: "";
+    @apply absolute inset-0 bg-white/20 scale-0 rounded-lg transition-transform duration-500;
+  }
+  .btn-pulse:hover::after {
+    @apply scale-150 opacity-0;
+  }
+
+  /* Card interactions */
+  .card-interactive {
+    @apply transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-elevated;
+  }
+
+  /* Image zoom on hover */
+  .img-zoom {
+    @apply overflow-hidden;
+  }
+  .img-zoom img {
+    @apply transition-transform duration-500 ease-out;
+  }
+  .img-zoom:hover img {
+    @apply scale-110;
+  }
+
+  /* Stagger children animations */
+  .stagger-children > * {
+    @apply opacity-0 translate-y-4;
+    animation: fade-in 0.5s ease-out forwards;
+  }
+  .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay: 100ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 200ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 300ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 400ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 500ms; }
+
+  @keyframes fade-in {
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
