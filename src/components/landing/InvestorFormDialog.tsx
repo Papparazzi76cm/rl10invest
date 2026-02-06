@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FileText, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 interface InvestorFormDialogProps {
   open: boolean;
@@ -27,19 +28,36 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
       return;
     }
 
+    const formData = new FormData(e.currentTarget);
+    
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    
-    toast.success(
-      variant === "dossier" 
-        ? "Solicitud enviada. Recibirás el dossier en breve."
-        : "Solicitud recibida. Nos pondremos en contacto contigo."
-    );
+    try {
+      const { error } = await supabase.from('investor_leads').insert({
+        nombre: formData.get('nombre') as string,
+        apellidos: formData.get('apellidos') as string,
+        email: formData.get('email') as string,
+        telefono: formData.get('telefono') as string,
+        perfil_inversor: (formData.get('perfil') as string) || null,
+        mensaje: (formData.get('mensaje') as string) || null,
+        variant,
+        accept_nda: acceptNda
+      });
+
+      if (error) throw error;
+
+      setIsSubmitted(true);
+      toast.success(
+        variant === "dossier" 
+          ? "Solicitud enviada. Recibirás el dossier en breve."
+          : "Solicitud recibida. Nos pondremos en contacto contigo."
+      );
+    } catch (error) {
+      console.error('Error saving lead:', error);
+      toast.error("Error al enviar la solicitud. Por favor, inténtalo de nuevo.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleClose = () => {
@@ -89,27 +107,27 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="nombre">Nombre *</Label>
-              <Input id="nombre" required placeholder="Tu nombre" />
+              <Input id="nombre" name="nombre" required placeholder="Tu nombre" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="apellidos">Apellidos *</Label>
-              <Input id="apellidos" required placeholder="Tus apellidos" />
+              <Input id="apellidos" name="apellidos" required placeholder="Tus apellidos" />
             </div>
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="email">Email *</Label>
-            <Input id="email" type="email" required placeholder="tu@email.com" />
+            <Input id="email" name="email" type="email" required placeholder="tu@email.com" />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="telefono">Teléfono *</Label>
-            <Input id="telefono" type="tel" required placeholder="+34 600 000 000" />
+            <Input id="telefono" name="telefono" type="tel" required placeholder="+34 600 000 000" />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="perfil">Perfil de inversor</Label>
-            <Input id="perfil" placeholder="Ej: Inversor privado, Family Office, etc." />
+            <Input id="perfil" name="perfil" placeholder="Ej: Inversor privado, Family Office, etc." />
           </div>
 
           {variant === "contact" && (
@@ -117,6 +135,7 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
               <Label htmlFor="mensaje">Mensaje (opcional)</Label>
               <Textarea 
                 id="mensaje" 
+                name="mensaje"
                 placeholder="Cuéntanos más sobre tu interés en esta inversión..."
                 rows={3}
               />
