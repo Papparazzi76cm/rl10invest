@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MessageCircle, X, Send, Bot, User } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 interface Message {
   id: string;
@@ -24,41 +25,6 @@ const quickQuestions = [
   "¿Dónde está ubicado exactamente?"
 ];
 
-// Simulated responses based on keywords
-const getResponse = (message: string): string => {
-  const lowerMessage = message.toLowerCase();
-  
-  if (lowerMessage.includes("incluye") || lowerMessage.includes("qué") || lowerMessage.includes("compone")) {
-    return "La inversión incluye un paquete completo: 6 áticos con terraza en el residencial Los Patos, 6 trasteros y 11 plazas de aparcamiento. Todo completamente amueblado y equipado, listo para continuar operando. ¿Te gustaría conocer más detalles sobre los activos?";
-  }
-  
-  if (lowerMessage.includes("factura") || lowerMessage.includes("ingreso") || lowerMessage.includes("rentab") || lowerMessage.includes("dinero") || lowerMessage.includes("€") || lowerMessage.includes("euro")) {
-    return "El negocio tiene una facturación anual demostrable superior a €100.000. Las cifras exactas y el desglose completo están disponibles en el dossier de inversión bajo acuerdo de confidencialidad. ¿Quieres que te envíe el dossier?";
-  }
-  
-  if (lowerMessage.includes("licencia") || lowerMessage.includes("legal") || lowerMessage.includes("permit")) {
-    return "Sí, el negocio cuenta con licencia turística activa y vigente, cumpliendo con toda la normativa andaluza de alquiler vacacional. Este es uno de sus principales valores, dado que la regulación actual dificulta la obtención de nuevas licencias.";
-  }
-  
-  if (lowerMessage.includes("ubica") || lowerMessage.includes("donde") || lowerMessage.includes("playa") || lowerMessage.includes("zona")) {
-    return "Los áticos están ubicados en el residencial Los Patos, en Benalmádena (Costa del Sol). Es segunda línea de playa, a solo 200 metros del mar. La zona es residencial y consolidada, con todos los servicios y excelente conectividad con el aeropuerto de Málaga.";
-  }
-  
-  if (lowerMessage.includes("dossier") || lowerMessage.includes("información") || lowerMessage.includes("document")) {
-    return "Puedo enviarte el dossier completo de inversión que incluye toda la información financiera, operativa y legal. Solo necesito tus datos de contacto y aceptar el acuerdo de confidencialidad. ¿Te interesa recibirlo?";
-  }
-  
-  if (lowerMessage.includes("precio") || lowerMessage.includes("cuánto") || lowerMessage.includes("cuesta") || lowerMessage.includes("valor")) {
-    return "El precio de venta del paquete completo está detallado en el dossier de inversión, junto con el análisis de rentabilidad. Por confidencialidad, esta información solo se comparte con inversores cualificados. ¿Quieres solicitar el dossier?";
-  }
-  
-  if (lowerMessage.includes("contacto") || lowerMessage.includes("llamar") || lowerMessage.includes("hablar") || lowerMessage.includes("reunión")) {
-    return "Perfecto, puedo ayudarte a agendar una llamada confidencial con nuestro equipo. Solo necesitamos tus datos de contacto y tu disponibilidad. ¿Cuándo preferirías la llamada?";
-  }
-  
-  return "Gracias por tu interés. Puedo ayudarte con información sobre los activos, la ubicación, el rendimiento financiero, la licencia turística o el proceso de inversión. ¿Qué te gustaría saber?";
-};
-
 export function AIChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
@@ -75,7 +41,7 @@ export function AIChatWidget() {
   }, [messages]);
 
   const handleSend = async (text: string = input) => {
-    if (!text.trim()) return;
+    if (!text.trim() || isTyping) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -87,17 +53,39 @@ export function AIChatWidget() {
     setInput("");
     setIsTyping(true);
 
-    // Simulate AI response delay
-    await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 1000));
+    try {
+      // Prepare conversation history for API
+      const conversationHistory = [...messages, userMessage]
+        .filter(m => m.id !== "1") // Exclude initial greeting
+        .map(m => ({
+          role: m.role,
+          content: m.content
+        }));
 
-    const aiResponse: Message = {
-      id: (Date.now() + 1).toString(),
-      role: "assistant",
-      content: getResponse(text)
-    };
+      const { data, error } = await supabase.functions.invoke('investment-chat', {
+        body: { messages: conversationHistory }
+      });
 
-    setMessages(prev => [...prev, aiResponse]);
-    setIsTyping(false);
+      if (error) throw error;
+
+      const aiResponse: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: data.message
+      };
+
+      setMessages(prev => [...prev, aiResponse]);
+    } catch (error) {
+      console.error('Error calling AI:', error);
+      const errorResponse: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: "Lo siento, hubo un problema al procesar tu consulta. Por favor, inténtalo de nuevo."
+      };
+      setMessages(prev => [...prev, errorResponse]);
+    } finally {
+      setIsTyping(false);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -130,7 +118,7 @@ export function AIChatWidget() {
               </div>
               <div>
                 <h3 className="font-medium">Asistente de inversión</h3>
-                <p className="text-sm text-primary-foreground/70">Respuesta inmediata</p>
+                <p className="text-sm text-primary-foreground/70">Respuesta inteligente</p>
               </div>
             </div>
             <button 
@@ -191,7 +179,8 @@ export function AIChatWidget() {
                   <button
                     key={index}
                     onClick={() => handleSend(question)}
-                    className="text-xs px-3 py-1.5 bg-secondary hover:bg-secondary/80 text-foreground rounded-full transition-colors"
+                    disabled={isTyping}
+                    className="text-xs px-3 py-1.5 bg-secondary hover:bg-secondary/80 text-foreground rounded-full transition-colors disabled:opacity-50"
                   >
                     {question}
                   </button>
@@ -209,6 +198,7 @@ export function AIChatWidget() {
                 onKeyPress={handleKeyPress}
                 placeholder="Escribe tu pregunta..."
                 className="flex-1"
+                disabled={isTyping}
               />
               <Button onClick={() => handleSend()} size="icon" disabled={!input.trim() || isTyping}>
                 <Send className="w-4 h-4" />
