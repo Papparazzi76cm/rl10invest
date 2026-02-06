@@ -82,8 +82,8 @@ const galleryImages = [
   },
   {
     src: interiorBedroom,
-    alt: "Segundo dormitorio moderno con decoración marina",
-    caption: "Segundo dormitorio"
+    alt: "Dormitorio principal visto desde otro ángulo con decoración marina",
+    caption: "Dormitorio - otra vista"
   },
   {
     src: terraceCoffee,
