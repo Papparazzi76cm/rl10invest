@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { FileText, MessageCircle, Shield, Home, TrendingUp } from "lucide-react";
-import heroImage from "@/assets/terrace-views.jpg";
+import heroImage from "@/assets/hero-sea-views.jpg";
 
 interface HeroSectionProps {
   onOpenChat: () => void;
