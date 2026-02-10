@@ -15,13 +15,21 @@ import { InvestorFormDialog } from "@/components/landing/InvestorFormDialog";
 import { AIChatWidget } from "@/components/landing/AIChatWidget";
 
 const Index = () => {
-  const [dossierDialogOpen, setDossierDialogOpen] = useState(false);
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
+
+  const handleDownloadDossier = () => {
+    const link = document.createElement('a');
+    link.href = '/Dossier_Actualizado.pdf';
+    link.download = 'Dossier_Inversion_Los_Patos.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <Header onOpenDossier={() => setDossierDialogOpen(true)} />
+      <Header onOpenDossier={handleDownloadDossier} />
 
       {/* Main Content */}
       <main>
@@ -31,7 +39,7 @@ const Index = () => {
             const chatButton = document.querySelector('[aria-label="Abrir asistente de inversión"]') as HTMLButtonElement;
             if (chatButton) chatButton.click();
           }}
-          onOpenDossier={() => setDossierDialogOpen(true)}
+          onOpenDossier={handleDownloadDossier}
         />
         <OpportunitySection />
         <AssetsSection />
@@ -42,7 +50,7 @@ const Index = () => {
         <WhyInvestSection />
         <TrustSection />
         <FinalCTASection 
-          onOpenDossier={() => setDossierDialogOpen(true)}
+          onOpenDossier={handleDownloadDossier}
           onOpenContact={() => setContactDialogOpen(true)}
         />
       </main>
@@ -51,11 +59,7 @@ const Index = () => {
       <Footer />
 
       {/* Dialogs */}
-      <InvestorFormDialog 
-        open={dossierDialogOpen} 
-        onOpenChange={setDossierDialogOpen}
-        variant="dossier"
-      />
+      
       <InvestorFormDialog 
         open={contactDialogOpen} 
         onOpenChange={setContactDialogOpen}
