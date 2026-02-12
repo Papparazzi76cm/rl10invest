@@ -58,7 +58,7 @@ serve(async (req) => {
         'Authorization': `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: 'RL10 Invest <onboarding@resend.dev>',
+        from: 'RL10 Invest <noreply@rl10invest.com>',
         to: ['info@rl10invest.com'],
         subject: `[RL10 Invest] ${tipoSolicitud} - ${nombre} ${apellidos}`,
         html: htmlContent,
