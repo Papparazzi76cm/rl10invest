@@ -33,7 +33,7 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
     setIsSubmitting(true);
     
     try {
-      const { error } = await supabase.from('investor_leads').insert({
+      const leadData = {
         nombre: formData.get('nombre') as string,
         apellidos: formData.get('apellidos') as string,
         email: formData.get('email') as string,
@@ -42,9 +42,15 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
         mensaje: (formData.get('mensaje') as string) || null,
         variant,
         accept_nda: acceptNda
-      });
+      };
 
+      const { error } = await supabase.from('investor_leads').insert(leadData);
       if (error) throw error;
+
+      // Send email notification (non-blocking)
+      supabase.functions.invoke('send-lead-notification', {
+        body: leadData,
+      }).catch((err) => console.error('Email notification error:', err));
 
       setIsSubmitted(true);
       toast.success(
