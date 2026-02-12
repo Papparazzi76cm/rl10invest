@@ -1,4 +1,4 @@
-import { MapPin, Mail, Phone } from "lucide-react";
+import { MapPin, Mail } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -40,14 +40,8 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2 text-primary-foreground/70">
                 <Mail className="w-4 h-4" />
-                <a href="mailto:inversiones@lospatos.es" className="hover:text-primary-foreground transition-colors">
-                  inversiones@lospatos.es
-                </a>
-              </li>
-              <li className="flex items-center gap-2 text-primary-foreground/70">
-                <Phone className="w-4 h-4" />
-                <a href="tel:+34600000000" className="hover:text-primary-foreground transition-colors">
-                  +34 600 000 000
+                <a href="mailto:info@rl10invest.com" className="hover:text-primary-foreground transition-colors">
+                  info@rl10invest.com
                 </a>
               </li>
             </ul>
