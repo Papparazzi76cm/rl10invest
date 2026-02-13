@@ -1,28 +1,24 @@
 import { FileCheck, Eye, Lock, Handshake } from "lucide-react";
 import { ScrollReveal } from "@/hooks/useScrollReveal";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function TrustSection() {
+  const { t } = useLanguage();
+
   const steps = [
-    { step: "01", icon: FileCheck, title: "Complete documentation", description: "All legal, financial and operational documentation is prepared and organised for your review." },
-    { step: "02", icon: Eye, title: "Transparent process", description: "Access to accurate and detailed information. No surprises or hidden data." },
-    { step: "03", icon: Lock, title: "Guaranteed confidentiality", description: "NDA available before sharing sensitive information. Maximum discretion throughout the process." },
-    { step: "04", icon: Handshake, title: "Investor-friendly due diligence", description: "We facilitate access to all the information needed for your analysis and verification." }
+    { step: "01", icon: FileCheck, title: t.trust.step1, description: t.trust.step1Desc },
+    { step: "02", icon: Eye, title: t.trust.step2, description: t.trust.step2Desc },
+    { step: "03", icon: Lock, title: t.trust.step3, description: t.trust.step3Desc },
+    { step: "04", icon: Handshake, title: t.trust.step4, description: t.trust.step4Desc },
   ];
 
   return (
     <section id="proceso" className="section-padding bg-card overflow-hidden">
       <div className="container-narrow">
         <ScrollReveal animation="fade-up" className="text-center mb-16">
-          <span className="text-primary font-medium tracking-widest text-sm uppercase mb-4 block">
-            Trust and transparency
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">
-            A professional process from start to finish
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            We understand that an investment of this scale requires trust. 
-            Our process is designed to support your decision-making.
-          </p>
+          <span className="text-primary font-medium tracking-widest text-sm uppercase mb-4 block">{t.trust.label}</span>
+          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">{t.trust.title}</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t.trust.description}</p>
         </ScrollReveal>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">

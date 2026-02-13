@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Message {
   id: string;
@@ -10,27 +11,20 @@ interface Message {
   content: string;
 }
 
-const initialMessages: Message[] = [
-  {
-    id: "1",
-    role: "assistant",
-    content: "Hello! I'm the investment assistant for this holiday rental project in Benalmádena. How can I help you?"
-  }
-];
-
-const quickQuestions = [
-  "What does the investment include?",
-  "What is the annual revenue?",
-  "Does it have a tourist licence?",
-  "Where is it located exactly?"
-];
-
 export function AIChatWidget() {
+  const { t, language } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [messages, setMessages] = useState<Message[]>([
+    { id: "1", role: "assistant", content: t.chat.greeting }
+  ]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Reset messages when language changes
+  useEffect(() => {
+    setMessages([{ id: "1", role: "assistant", content: t.chat.greeting }]);
+  }, [language, t.chat.greeting]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -42,7 +36,6 @@ export function AIChatWidget() {
 
   const handleSend = async (text: string = input) => {
     if (!text.trim() || isTyping) return;
-
     const userMessage: Message = { id: Date.now().toString(), role: "user", content: text };
     setMessages(prev => [...prev, userMessage]);
     setInput("");
@@ -54,7 +47,7 @@ export function AIChatWidget() {
         .map(m => ({ role: m.role, content: m.content }));
 
       const { data, error } = await supabase.functions.invoke('investment-chat', {
-        body: { messages: conversationHistory }
+        body: { messages: conversationHistory, language }
       });
 
       if (error) throw error;
@@ -69,7 +62,7 @@ export function AIChatWidget() {
       setMessages(prev => [...prev, {
         id: (Date.now() + 1).toString(),
         role: "assistant",
-        content: "Sorry, there was a problem processing your query. Please try again."
+        content: t.chat.error
       }]);
     } finally {
       setIsTyping(false);
@@ -88,7 +81,7 @@ export function AIChatWidget() {
       <button
         onClick={() => setIsOpen(true)}
         className={`fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-coastal-gradient shadow-elevated flex items-center justify-center transition-all duration-300 hover:scale-105 ${isOpen ? "hidden" : ""}`}
-        aria-label="Open investment assistant"
+        aria-label={t.chat.ariaLabel}
       >
         <MessageCircle className="w-7 h-7 text-primary-foreground" />
         <span className="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full animate-pulse" />
@@ -102,8 +95,8 @@ export function AIChatWidget() {
                 <Bot className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-medium">Investment Assistant</h3>
-                <p className="text-sm text-primary-foreground/70">AI-powered answers</p>
+                <h3 className="font-medium">{t.chat.title}</h3>
+                <p className="text-sm text-primary-foreground/70">{t.chat.subtitle}</p>
               </div>
             </div>
             <button onClick={() => setIsOpen(false)} className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors">
@@ -141,9 +134,9 @@ export function AIChatWidget() {
 
           {messages.length <= 2 && (
             <div className="px-4 pb-2">
-              <p className="text-xs text-muted-foreground mb-2">Frequently asked:</p>
+              <p className="text-xs text-muted-foreground mb-2">{t.chat.frequentlyAsked}</p>
               <div className="flex flex-wrap gap-2">
-                {quickQuestions.map((question, index) => (
+                {t.chat.questions.map((question, index) => (
                   <button key={index} onClick={() => handleSend(question)} disabled={isTyping} className="text-xs px-3 py-1.5 bg-secondary hover:bg-secondary/80 text-foreground rounded-full transition-colors disabled:opacity-50">
                     {question}
                   </button>
@@ -154,7 +147,7 @@ export function AIChatWidget() {
 
           <div className="p-4 border-t border-border">
             <div className="flex gap-2">
-              <Input value={input} onChange={(e) => setInput(e.target.value)} onKeyPress={handleKeyPress} placeholder="Type your question..." className="flex-1" disabled={isTyping} />
+              <Input value={input} onChange={(e) => setInput(e.target.value)} onKeyPress={handleKeyPress} placeholder={t.chat.placeholder} className="flex-1" disabled={isTyping} />
               <Button onClick={() => handleSend()} size="icon" disabled={!input.trim() || isTyping}>
                 <Send className="w-4 h-4" />
               </Button>

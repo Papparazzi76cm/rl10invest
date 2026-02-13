@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { 
-  Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious 
-} from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { useLanguage } from "@/contexts/LanguageContext";
 import terraceMain from "@/assets/terrace-main.jpg";
 import poolArea from "@/assets/pool-area.jpg";
 import poolComplex from "@/assets/pool-complex.jpg";
@@ -40,22 +39,15 @@ const galleryImages = [
 
 export function ImageGallerySection() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
+  const { t } = useLanguage();
 
   return (
     <section id="galeria" className="section-padding bg-background">
       <div className="container-narrow">
-        {/* Section Header */}
         <div className="text-center mb-12">
-          <span className="text-primary font-medium tracking-widest text-sm uppercase mb-4 block">
-            Gallery
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">
-            Explore the property
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Browse the interiors, common areas and privileged surroundings of this 
-            unique investment opportunity on the Costa del Sol.
-          </p>
+          <span className="text-primary font-medium tracking-widest text-sm uppercase mb-4 block">{t.gallery.label}</span>
+          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">{t.gallery.title}</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t.gallery.description}</p>
         </div>
 
         {/* Desktop Grid Gallery */}

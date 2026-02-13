@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Globe } from "lucide-react";
+import { useLanguage, type Language } from "@/contexts/LanguageContext";
 
 interface HeaderProps {
   onOpenDossier: () => void;
@@ -9,23 +10,27 @@ interface HeaderProps {
 export function Header({ onOpenDossier }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { href: "#oportunidad", label: "Opportunity" },
-    { href: "#activos", label: "Assets" },
-    { href: "#negocio", label: "Business" },
-    { href: "#ubicacion", label: "Location" },
-    { href: "#contacto", label: "Contact" },
+    { href: "#oportunidad", label: t.header.opportunity },
+    { href: "#activos", label: t.header.assets },
+    { href: "#negocio", label: t.header.business },
+    { href: "#ubicacion", label: t.header.location },
+    { href: "#contacto", label: t.header.contact },
   ];
+
+  const toggleLanguage = () => {
+    setLanguage(language === "en" ? "es" : "en");
+  };
 
   return (
     <header 
@@ -61,8 +66,20 @@ export function Header({ onOpenDossier }: HeaderProps) {
           ))}
         </nav>
 
-        {/* CTA Button */}
-        <div className="hidden md:block">
+        {/* CTA + Language Switcher */}
+        <div className="hidden md:flex items-center gap-3">
+          <button
+            onClick={toggleLanguage}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 ${
+              isScrolled
+                ? "text-foreground bg-secondary hover:bg-secondary/80"
+                : "text-primary-foreground bg-primary-foreground/15 hover:bg-primary-foreground/25 backdrop-blur-sm"
+            }`}
+            aria-label="Switch language"
+          >
+            <Globe className="w-4 h-4" />
+            {language === "en" ? "ES" : "EN"}
+          </button>
           <Button 
             onClick={onOpenDossier}
             size="sm"
@@ -71,7 +88,7 @@ export function Header({ onOpenDossier }: HeaderProps) {
               : "bg-card text-foreground hover:bg-card/90"
             }
           >
-            Request Dossier
+            {t.header.requestDossier}
           </Button>
         </div>
 
@@ -98,8 +115,15 @@ export function Header({ onOpenDossier }: HeaderProps) {
                 {link.label}
               </a>
             ))}
+            <button
+              onClick={toggleLanguage}
+              className="flex items-center gap-2 text-foreground text-sm font-medium py-2"
+            >
+              <Globe className="w-4 h-4" />
+              {language === "en" ? "Cambiar a Español" : "Switch to English"}
+            </button>
             <Button onClick={onOpenDossier} className="mt-2">
-              Request Dossier
+              {t.header.requestDossier}
             </Button>
           </nav>
         </div>

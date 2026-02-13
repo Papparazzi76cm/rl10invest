@@ -1,51 +1,28 @@
 import { MapPin, Waves, Plane, Sun } from "lucide-react";
 import castilloImage from "@/assets/castillo-benalmadena.jpg";
 import { ScrollReveal } from "@/hooks/useScrollReveal";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function LocationSection() {
+  const { t } = useLanguage();
+
   const locationFeatures = [
-    {
-      icon: Waves,
-      title: "200m from the beach",
-      description: "Second line from the beach with direct access to the seafront promenade"
-    },
-    {
-      icon: MapPin,
-      title: "Established area",
-      description: "Well-established residential neighbourhood with all amenities"
-    },
-    {
-      icon: Plane,
-      title: "20 min from the airport",
-      description: "Excellent connectivity with Málaga-Costa del Sol Airport"
-    },
-    {
-      icon: Sun,
-      title: "320 days of sunshine",
-      description: "Ideal Mediterranean climate for year-round tourism"
-    }
+    { icon: Waves, title: t.location.beach, description: t.location.beachDesc },
+    { icon: MapPin, title: t.location.area, description: t.location.areaDesc },
+    { icon: Plane, title: t.location.airport, description: t.location.airportDesc },
+    { icon: Sun, title: t.location.sunshine, description: t.location.sunshineDesc },
   ];
 
   return (
     <section id="ubicacion" className="section-padding bg-card overflow-hidden">
       <div className="container-narrow">
-        {/* Section Header */}
         <ScrollReveal animation="fade-up" className="text-center mb-16">
-          <span className="text-primary font-medium tracking-widest text-sm uppercase mb-4 block">
-            Location
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">
-            Los Patos, Benalmádena
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            One of the most sought-after areas on the Costa del Sol, known for its 
-            quality residential atmosphere and proximity to the sea.
-          </p>
+          <span className="text-primary font-medium tracking-widest text-sm uppercase mb-4 block">{t.location.label}</span>
+          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">{t.location.title}</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t.location.description}</p>
         </ScrollReveal>
 
-        {/* Location Grid */}
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Features */}
           <div className="grid sm:grid-cols-2 gap-4">
             {locationFeatures.map((feature, index) => (
               <ScrollReveal key={index} animation="fade-right" delay={index * 100}>
@@ -60,7 +37,6 @@ export function LocationSection() {
             ))}
           </div>
 
-          {/* Map/Image */}
           <ScrollReveal animation="fade-left" delay={200}>
             <div className="relative rounded-lg overflow-hidden shadow-elevated img-zoom">
               <img src={castilloImage} alt="Castillo Bil-Bil, Benalmádena" className="w-full h-[400px] object-cover" />
@@ -75,12 +51,11 @@ export function LocationSection() {
           </ScrollReveal>
         </div>
 
-        {/* Additional Info */}
         <div className="mt-12 grid sm:grid-cols-3 gap-6 text-center">
           {[
-            { title: "Costa del Sol", desc: "World-class tourist destination" },
-            { title: "Puerto Marina", desc: "Minutes from the marina" },
-            { title: "Full amenities", desc: "Restaurants, shops, transport" }
+            { title: t.location.costaDel, desc: t.location.costaDelDesc },
+            { title: t.location.marina, desc: t.location.marinaDesc },
+            { title: t.location.amenities, desc: t.location.amenitiesDesc },
           ].map((item, index) => (
             <ScrollReveal key={index} animation="fade-up" delay={index * 100}>
               <div className="p-6 bg-secondary/30 rounded-lg transition-all duration-300 hover:bg-secondary/50 hover:-translate-y-1">
