@@ -5,23 +5,23 @@ export function BusinessSection() {
   const features = [
     {
       icon: Shield,
-      title: "Licencia turística activa",
-      description: "Registro oficial en vigor que permite la explotación legal del alquiler vacacional."
+      title: "Active tourist licence",
+      description: "Official registration in force allowing legal operation of the holiday rental business."
     },
     {
       icon: Sofa,
-      title: "Completamente amueblado",
-      description: "Mobiliario, electrodomésticos, menaje y textiles incluidos. Listo para recibir huéspedes."
+      title: "Fully furnished",
+      description: "Furniture, appliances, kitchenware and textiles included. Ready to welcome guests."
     },
     {
       icon: Calendar,
-      title: "Reservas existentes",
-      description: "Sistema de gestión de reservas operativo con histórico de ocupación y reseñas."
+      title: "Existing bookings",
+      description: "Operational booking management system with occupancy history and guest reviews."
     },
     {
       icon: Zap,
-      title: "Continuidad inmediata",
-      description: "Sin fase de arranque ni desarrollo. El negocio continúa funcionando tras la transacción."
+      title: "Immediate continuity",
+      description: "No start-up or development phase. The business continues operating after the transaction."
     }
   ];
 
@@ -31,14 +31,14 @@ export function BusinessSection() {
         {/* Section Header */}
         <ScrollReveal animation="fade-up" className="text-center mb-16">
           <span className="text-sea-light font-medium tracking-widest text-sm uppercase mb-4 block">
-            Negocio operativo
+            Operational business
           </span>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-primary-foreground mb-6">
-            Adquirir hoy. Ingresar desde el primer día.
+            Acquire today. Earn from day one.
           </h2>
           <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto">
-            Este no es un proyecto por desarrollar. Es una operación establecida 
-            con flujo de ingresos demostrable y sistemas probados.
+            This is not a project to be developed. It is an established operation 
+            with a demonstrable income stream and proven systems.
           </p>
         </ScrollReveal>
 

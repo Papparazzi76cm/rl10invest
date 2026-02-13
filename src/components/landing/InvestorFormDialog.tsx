@@ -24,7 +24,7 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
     e.preventDefault();
     
     if (!acceptNda) {
-      toast.error("Por favor, acepta el acuerdo de confidencialidad");
+      toast.error("Please accept the confidentiality agreement");
       return;
     }
 
@@ -47,7 +47,6 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
       const { error } = await supabase.from('investor_leads').insert(leadData);
       if (error) throw error;
 
-      // Send email notification (non-blocking)
       supabase.functions.invoke('send-lead-notification', {
         body: leadData,
       }).catch((err) => console.error('Email notification error:', err));
@@ -55,12 +54,12 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
       setIsSubmitted(true);
       toast.success(
         variant === "dossier" 
-          ? "Solicitud enviada. Recibirás el dossier en breve."
-          : "Solicitud recibida. Nos pondremos en contacto contigo."
+          ? "Request sent. You will receive the dossier shortly."
+          : "Request received. We will be in touch soon."
       );
     } catch (error) {
       console.error('Error saving lead:', error);
-      toast.error("Error al enviar la solicitud. Por favor, inténtalo de nuevo.");
+      toast.error("Error submitting the request. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -80,14 +79,14 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-8 h-8 text-primary" />
             </div>
-            <h3 className="font-serif text-2xl text-foreground mb-4">¡Solicitud enviada!</h3>
+            <h3 className="font-serif text-2xl text-foreground mb-4">Request sent!</h3>
             <p className="text-muted-foreground mb-6">
               {variant === "dossier" 
-                ? "Recibirás el dossier de inversión en tu correo electrónico en las próximas 24 horas."
-                : "Un miembro de nuestro equipo se pondrá en contacto contigo para agendar la llamada."
+                ? "You will receive the investment dossier in your email within the next 24 hours."
+                : "A member of our team will contact you to schedule the call."
               }
             </p>
-            <Button onClick={handleClose}>Cerrar</Button>
+            <Button onClick={handleClose}>Close</Button>
           </div>
         </DialogContent>
       </Dialog>
@@ -99,12 +98,12 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="font-serif text-2xl">
-            {variant === "dossier" ? "Solicitar dossier de inversión" : "Agendar llamada confidencial"}
+            {variant === "dossier" ? "Request investment dossier" : "Schedule a confidential call"}
           </DialogTitle>
           <DialogDescription>
             {variant === "dossier" 
-              ? "Completa tus datos para recibir el dossier completo con toda la información financiera y operativa."
-              : "Completa tus datos y nos pondremos en contacto para agendar una llamada."
+              ? "Fill in your details to receive the full dossier with all financial and operational information."
+              : "Fill in your details and we will contact you to schedule a call."
             }
           </DialogDescription>
         </DialogHeader>
@@ -112,37 +111,37 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
         <form onSubmit={handleSubmit} className="space-y-5 mt-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="nombre">Nombre *</Label>
-              <Input id="nombre" name="nombre" required placeholder="Tu nombre" />
+              <Label htmlFor="nombre">First name *</Label>
+              <Input id="nombre" name="nombre" required placeholder="Your first name" />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="apellidos">Apellidos *</Label>
-              <Input id="apellidos" name="apellidos" required placeholder="Tus apellidos" />
+              <Label htmlFor="apellidos">Last name *</Label>
+              <Input id="apellidos" name="apellidos" required placeholder="Your last name" />
             </div>
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="email">Email *</Label>
-            <Input id="email" name="email" type="email" required placeholder="tu@email.com" />
+            <Input id="email" name="email" type="email" required placeholder="you@email.com" />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="telefono">Teléfono *</Label>
+            <Label htmlFor="telefono">Phone *</Label>
             <Input id="telefono" name="telefono" type="tel" required placeholder="+34 600 000 000" />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="perfil">Perfil de inversor</Label>
-            <Input id="perfil" name="perfil" placeholder="Ej: Inversor privado, Family Office, etc." />
+            <Label htmlFor="perfil">Investor profile</Label>
+            <Input id="perfil" name="perfil" placeholder="E.g. Private investor, Family Office, etc." />
           </div>
 
           {variant === "contact" && (
             <div className="space-y-2">
-              <Label htmlFor="mensaje">Mensaje (opcional)</Label>
+              <Label htmlFor="mensaje">Message (optional)</Label>
               <Textarea 
                 id="mensaje" 
                 name="mensaje"
-                placeholder="Cuéntanos más sobre tu interés en esta inversión..."
+                placeholder="Tell us more about your interest in this investment..."
                 rows={3}
               />
             </div>
@@ -155,8 +154,8 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
               onCheckedChange={(checked) => setAcceptNda(checked as boolean)}
             />
             <Label htmlFor="nda" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
-              Acepto el acuerdo de confidencialidad (NDA) y autorizo el tratamiento de mis datos 
-              personales para recibir información sobre esta oportunidad de inversión.
+              I accept the confidentiality agreement (NDA) and authorise the processing of my personal data 
+              to receive information about this investment opportunity.
             </Label>
           </div>
 
@@ -164,12 +163,12 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
             {isSubmitting ? (
               <>
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Enviando...
+                Sending...
               </>
             ) : (
               <>
                 <FileText className="w-4 h-4 mr-2" />
-                {variant === "dossier" ? "Solicitar dossier" : "Enviar solicitud"}
+                {variant === "dossier" ? "Request dossier" : "Submit request"}
               </>
             )}
           </Button>

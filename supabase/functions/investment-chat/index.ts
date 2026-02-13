@@ -6,25 +6,25 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const SYSTEM_PROMPT = `Eres un asistente de inversión especializado en un proyecto inmobiliario vacacional de alta rentabilidad en Benalmádena, Costa del Sol, España.
+const SYSTEM_PROMPT = `You are an investment assistant specialising in a high-yield holiday rental property project in Benalmádena, Costa del Sol, Spain.
 
-INFORMACIÓN DEL PROYECTO:
-- Ubicación: Residencial Los Patos, Benalmádena, segunda línea de playa (200m del mar)
-- Activos incluidos: 6 áticos con terraza, 6 trasteros y 11 plazas de aparcamiento
-- Estado: Completamente amueblado y equipado, operativo como negocio de alquiler vacacional
-- Licencia turística: Activa y vigente (muy difícil de obtener nuevas licencias en Andalucía)
-- Facturación anual: Superior a €100.000 (cifras exactas disponibles bajo NDA)
-- Zona: Residencial consolidada, todos los servicios, excelente conectividad con aeropuerto de Málaga
+PROJECT INFORMATION:
+- Location: Residencial Los Patos, Benalmádena, second line from the beach (200m from the sea)
+- Assets included: 6 penthouses with terraces, 6 storage units and 11 parking spaces
+- Status: Fully furnished and equipped, operating as a holiday rental business
+- Tourist licence: Active and current (very difficult to obtain new licences in Andalusia)
+- Annual revenue: Over €100,000 (exact figures available under NDA)
+- Area: Established residential neighbourhood, all amenities, excellent connectivity with Málaga Airport
 
-INSTRUCCIONES:
-- Responde siempre en español
-- Sé profesional, conciso y orientado a inversores cualificados
-- Destaca el valor de la licencia turística activa como activo escaso
-- No inventes datos financieros específicos, indica que están disponibles en el dossier bajo NDA
-- Si preguntan por precio exacto, indica que está en el dossier de inversión
-- Anima a solicitar el dossier o agendar una llamada confidencial para más información
-- Mantén un tono profesional pero cercano
-- Respuestas cortas y directas (máximo 3-4 frases)`;
+INSTRUCTIONS:
+- Always respond in English
+- Be professional, concise and oriented towards qualified investors
+- Highlight the value of the active tourist licence as a scarce asset
+- Do not invent specific financial data; indicate that it is available in the dossier under NDA
+- If asked for the exact price, indicate that it is in the investment dossier
+- Encourage requesting the dossier or scheduling a confidential call for more information
+- Maintain a professional yet approachable tone
+- Keep responses short and direct (maximum 3-4 sentences)`;
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -63,7 +63,7 @@ serve(async (req) => {
     }
 
     const data = await response.json();
-    const assistantMessage = data.choices[0]?.message?.content || 'Lo siento, no pude procesar tu consulta. Por favor, inténtalo de nuevo.';
+    const assistantMessage = data.choices[0]?.message?.content || 'Sorry, I could not process your query. Please try again.';
 
     return new Response(JSON.stringify({ message: assistantMessage }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -72,7 +72,7 @@ serve(async (req) => {
     console.error('Error in investment-chat function:', error);
     return new Response(JSON.stringify({ 
       error: error.message,
-      message: 'Lo siento, hubo un problema al procesar tu consulta. Por favor, inténtalo de nuevo.'
+      message: 'Sorry, there was a problem processing your query. Please try again.'
     }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

@@ -26,32 +26,32 @@ export function HeroSection({ onOpenChat, onOpenDossier }: HeroSectionProps) {
         <div className="flex flex-wrap justify-center gap-3 mb-8 animate-fade-in">
           <Badge variant="outline" className="bg-card/90 border-card text-foreground px-4 py-2 text-sm font-medium backdrop-blur-sm">
             <Shield className="w-4 h-4 mr-2 text-primary" />
-            Licencia turística activa
+            Active tourist licence
           </Badge>
           <Badge variant="outline" className="bg-card/90 border-card text-foreground px-4 py-2 text-sm font-medium backdrop-blur-sm">
             <Home className="w-4 h-4 mr-2 text-primary" />
-            Amueblado y equipado
+            Fully furnished & equipped
           </Badge>
           <Badge variant="outline" className="bg-card/90 border-card text-foreground px-4 py-2 text-sm font-medium backdrop-blur-sm">
             <TrendingUp className="w-4 h-4 mr-2 text-primary" />
-            Ingresos demostrables
+            Proven income
           </Badge>
         </div>
 
         {/* Main Headline */}
         <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-primary-foreground mb-6 animate-fade-in-up leading-tight">
-          Negocio vacacional en venta
-          <span className="block text-sea-light mt-2">6 áticos en Benalmádena</span>
+          Holiday rental business for sale
+          <span className="block text-sea-light mt-2">6 penthouses in Benalmádena</span>
         </h1>
 
         {/* Subheadline */}
         <p className="text-xl md:text-2xl text-primary-foreground/90 max-w-3xl mx-auto mb-4 animate-fade-in-up font-light" style={{ animationDelay: "0.2s" }}>
-          Negocio de alquiler vacacional completamente operativo, a 200 metros de la playa
+          Fully operational holiday rental business, 200 metres from the beach
         </p>
 
         {/* Key Stats */}
         <p className="text-lg text-sea-light font-medium mb-10 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
-          Residencial Los Patos · +€100.000 facturación anual · Continuidad inmediata
+          Residencial Los Patos · €100,000+ annual revenue · Immediate continuity
         </p>
 
         {/* CTAs */}
@@ -62,7 +62,7 @@ export function HeroSection({ onOpenChat, onOpenDossier }: HeroSectionProps) {
             className="bg-card text-foreground hover:bg-card/90 text-lg px-8 py-6 shadow-elevated"
           >
             <FileText className="w-5 h-5 mr-2" />
-            Solicitar dossier de inversión
+            Request investment dossier
           </Button>
           <Button 
             size="lg" 
@@ -71,7 +71,7 @@ export function HeroSection({ onOpenChat, onOpenDossier }: HeroSectionProps) {
             className="border-primary-foreground/50 bg-foreground/40 text-primary-foreground hover:bg-foreground/60 text-lg px-8 py-6 backdrop-blur-sm"
           >
             <MessageCircle className="w-5 h-5 mr-2" />
-            Hablar con el asistente IA
+            Chat with AI assistant
           </Button>
         </div>
       </div>

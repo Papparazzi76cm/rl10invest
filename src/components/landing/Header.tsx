@@ -20,11 +20,11 @@ export function Header({ onOpenDossier }: HeaderProps) {
   }, []);
 
   const navLinks = [
-    { href: "#oportunidad", label: "Oportunidad" },
-    { href: "#activos", label: "Activos" },
-    { href: "#negocio", label: "Negocio" },
-    { href: "#ubicacion", label: "Ubicación" },
-    { href: "#contacto", label: "Contacto" },
+    { href: "#oportunidad", label: "Opportunity" },
+    { href: "#activos", label: "Assets" },
+    { href: "#negocio", label: "Business" },
+    { href: "#ubicacion", label: "Location" },
+    { href: "#contacto", label: "Contact" },
   ];
 
   return (
@@ -71,7 +71,7 @@ export function Header({ onOpenDossier }: HeaderProps) {
               : "bg-card text-foreground hover:bg-card/90"
             }
           >
-            Solicitar dossier
+            Request Dossier
           </Button>
         </div>
 
@@ -99,7 +99,7 @@ export function Header({ onOpenDossier }: HeaderProps) {
               </a>
             ))}
             <Button onClick={onOpenDossier} className="mt-2">
-              Solicitar dossier
+              Request Dossier
             </Button>
           </nav>
         </div>

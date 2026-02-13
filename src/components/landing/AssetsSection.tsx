@@ -6,23 +6,23 @@ export function AssetsSection() {
   const assets = [
     {
       icon: Building2,
-      title: "6 Áticos con terraza",
-      description: "Amplias terrazas privadas con vistas al mar y la montaña. Diseño optimizado para huéspedes vacacionales."
+      title: "6 Penthouses with terrace",
+      description: "Spacious private terraces with sea and mountain views. Layout optimised for holiday guests."
     },
     {
       icon: Warehouse,
-      title: "6 Trasteros",
-      description: "Almacenamiento adicional para equipamiento, ropa de cama y suministros de operación."
+      title: "6 Storage units",
+      description: "Additional storage for equipment, linen and operational supplies."
     },
     {
       icon: Car,
-      title: "11 Plazas de aparcamiento",
-      description: "Aparcamiento privado que añade valor tanto operativo como patrimonial a la inversión."
+      title: "11 Parking spaces",
+      description: "Private parking that adds both operational and asset value to the investment."
     },
     {
       icon: Sun,
       title: "Residencial Los Patos",
-      description: "Complejo residencial consolidado con zonas comunes, piscina y jardines mantenidos."
+      description: "Established residential complex with communal areas, swimming pool and maintained gardens."
     }
   ];
 
@@ -32,14 +32,14 @@ export function AssetsSection() {
         {/* Section Header */}
         <ScrollReveal animation="fade-up" className="text-center mb-16">
           <span className="text-primary font-medium tracking-widest text-sm uppercase mb-4 block">
-            Los activos
+            The assets
           </span>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">
-            Patrimonio inmobiliario sólido
+            Solid real estate portfolio
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Un conjunto de activos complementarios que maximizan tanto el confort del huésped 
-            como la eficiencia operativa del negocio.
+            A set of complementary assets that maximise both guest comfort 
+            and the operational efficiency of the business.
           </p>
         </ScrollReveal>
 
@@ -50,12 +50,12 @@ export function AssetsSection() {
             <div className="relative rounded-lg overflow-hidden shadow-elevated img-zoom">
               <img 
                 src={penthouseImage} 
-                alt="Terraza de ático con vistas al mar Mediterráneo" 
+                alt="Penthouse terrace with Mediterranean sea views" 
                 className="w-full h-[400px] object-cover"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/80 to-transparent p-6">
                 <p className="text-primary-foreground font-serif text-xl">
-                  Terrazas privadas con vistas al Mediterráneo
+                  Private terraces with Mediterranean views
                 </p>
               </div>
             </div>
