@@ -37,7 +37,11 @@ serve(async (req) => {
       throw new Error('LOVABLE_API_KEY is not configured');
     }
 
-    const { messages } = await req.json();
+    const { messages, language = 'en' } = await req.json();
+
+    const langInstruction = language === 'es' 
+      ? '\n\nIMPORTANT: Always respond in Spanish (Español).' 
+      : '\n\nIMPORTANT: Always respond in English.';
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
@@ -48,7 +52,7 @@ serve(async (req) => {
       body: JSON.stringify({
         model: 'google/gemini-3-flash-preview',
         messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
+          { role: 'system', content: SYSTEM_PROMPT + langInstruction },
           ...messages
         ],
         max_tokens: 300,
