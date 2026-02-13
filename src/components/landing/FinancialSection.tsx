@@ -8,14 +8,14 @@ export function FinancialSection() {
         {/* Section Header */}
         <ScrollReveal animation="fade-up" className="text-center mb-16">
           <span className="text-primary font-medium tracking-widest text-sm uppercase mb-4 block">
-            Rendimiento financiero
+            Financial performance
           </span>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">
-            Cifras reales, demanda constante
+            Real figures, consistent demand
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Los números hablan por sí solos. Este negocio ha demostrado su capacidad 
-            de generar ingresos consistentes año tras año.
+            The numbers speak for themselves. This business has demonstrated its ability 
+            to generate consistent income year after year.
           </p>
         </ScrollReveal>
 
@@ -27,9 +27,9 @@ export function FinancialSection() {
               <div className="w-16 h-16 rounded-full bg-coastal-gradient flex items-center justify-center mx-auto mb-6 animate-pulse-scale">
                 <Euro className="w-8 h-8 text-primary-foreground" />
               </div>
-              <p className="text-sm text-muted-foreground uppercase tracking-wider mb-2">Facturación anual</p>
-              <p className="font-serif text-4xl md:text-5xl text-foreground mb-2">+€100.000</p>
-              <p className="text-muted-foreground text-sm">Ingresos demostrables</p>
+              <p className="text-sm text-muted-foreground uppercase tracking-wider mb-2">Annual revenue</p>
+              <p className="font-serif text-4xl md:text-5xl text-foreground mb-2">€100,000+</p>
+              <p className="text-muted-foreground text-sm">Verifiable income</p>
             </div>
           </ScrollReveal>
 
@@ -41,9 +41,9 @@ export function FinancialSection() {
                   <TrendingUp className="w-7 h-7 text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">Demanda</p>
-                  <p className="font-serif text-xl text-foreground">Alta ocupación</p>
-                  <p className="text-muted-foreground text-sm">Temporada extendida</p>
+                  <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">Demand</p>
+                  <p className="font-serif text-xl text-foreground">High occupancy</p>
+                  <p className="text-muted-foreground text-sm">Extended season</p>
                 </div>
               </div>
             </ScrollReveal>
@@ -54,9 +54,9 @@ export function FinancialSection() {
                   <BarChart3 className="w-7 h-7 text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">Histórico</p>
-                  <p className="font-serif text-xl text-foreground">Datos verificables</p>
-                  <p className="text-muted-foreground text-sm">Documentación disponible</p>
+                  <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">Track record</p>
+                  <p className="font-serif text-xl text-foreground">Verifiable data</p>
+                  <p className="text-muted-foreground text-sm">Documentation available</p>
                 </div>
               </div>
             </ScrollReveal>
@@ -65,9 +65,9 @@ export function FinancialSection() {
             <ScrollReveal animation="fade-up" delay={450} className="sm:col-span-2">
               <div className="bg-secondary/50 rounded-lg p-5 border-l-4 border-primary">
                 <p className="text-sm text-muted-foreground">
-                  <strong className="text-foreground">Nota:</strong> Las cifras presentadas corresponden a rendimiento histórico 
-                  verificable. Toda la documentación financiera estará disponible bajo acuerdo de confidencialidad 
-                  para inversores cualificados.
+                  <strong className="text-foreground">Note:</strong> The figures presented correspond to verifiable historical performance. 
+                  All financial documentation will be available under a confidentiality agreement 
+                  for qualified investors.
                 </p>
               </div>
             </ScrollReveal>

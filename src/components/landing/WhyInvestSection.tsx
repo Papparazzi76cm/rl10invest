@@ -3,62 +3,34 @@ import { ScrollReveal } from "@/hooks/useScrollReveal";
 
 export function WhyInvestSection() {
   const reasons = [
-    {
-      icon: Shield,
-      title: "Licenciado y legal",
-      description: "Operación 100% conforme con la normativa turística andaluza vigente."
-    },
-    {
-      icon: Building,
-      title: "Totalmente operativo",
-      description: "Sin fase de desarrollo. Sistemas, procesos y clientes ya establecidos."
-    },
-    {
-      icon: Gem,
-      title: "Activo escaso",
-      description: "La regulación actual limita nuevas licencias. Este tipo de paquete es difícil de replicar."
-    },
-    {
-      icon: MapPin,
-      title: "Ubicación prime",
-      description: "Costa del Sol: uno de los destinos turísticos más consolidados de Europa."
-    },
-    {
-      icon: Banknote,
-      title: "Ingresos respaldados",
-      description: "Flujo de caja demostrable con documentación financiera verificable."
-    },
-    {
-      icon: CheckCircle2,
-      title: "Patrimonio tangible",
-      description: "Inversión respaldada por activos inmobiliarios reales con valor de mercado."
-    }
+    { icon: Shield, title: "Licensed and legal", description: "100% compliant with current Andalusian tourist regulations." },
+    { icon: Building, title: "Fully operational", description: "No development phase. Systems, processes and clients already in place." },
+    { icon: Gem, title: "Scarce asset", description: "Current regulations limit new licences. This type of package is very hard to replicate." },
+    { icon: MapPin, title: "Prime location", description: "Costa del Sol: one of Europe's most established tourist destinations." },
+    { icon: Banknote, title: "Backed by income", description: "Demonstrable cash flow with verifiable financial documentation." },
+    { icon: CheckCircle2, title: "Tangible assets", description: "Investment backed by real property assets with market value." }
   ];
 
   return (
     <section id="por-que" className="section-padding bg-sand-gradient overflow-hidden">
       <div className="container-narrow">
-        {/* Section Header */}
         <ScrollReveal animation="fade-up" className="text-center mb-16">
           <span className="text-primary font-medium tracking-widest text-sm uppercase mb-4 block">
-            Por qué invertir
+            Why invest
           </span>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">
-            Una inversión con fundamentos sólidos
+            An investment with solid fundamentals
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Este no es un proyecto especulativo. Es un negocio consolidado que combina 
-            rentabilidad operativa con valor patrimonial.
+            This is not a speculative project. It is a consolidated business that combines 
+            operational profitability with asset value.
           </p>
         </ScrollReveal>
 
-        {/* Reasons Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {reasons.map((reason, index) => (
             <ScrollReveal key={index} animation="zoom" delay={index * 80}>
-              <div 
-                className="bg-card p-6 rounded-lg shadow-soft card-interactive group"
-              >
+              <div className="bg-card p-6 rounded-lg shadow-soft card-interactive group">
                 <div className="w-12 h-12 rounded-full bg-coastal-gradient flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                   <reason.icon className="w-6 h-6 text-primary-foreground" />
                 </div>
