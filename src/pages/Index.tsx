@@ -12,24 +12,21 @@ import { TrustSection } from "@/components/landing/TrustSection";
 import { FinalCTASection } from "@/components/landing/FinalCTASection";
 import { Footer } from "@/components/landing/Footer";
 import { InvestorFormDialog } from "@/components/landing/InvestorFormDialog";
+import { DossierFormDialog } from "@/components/landing/DossierFormDialog";
 import { AIChatWidget } from "@/components/landing/AIChatWidget";
 
 const Index = () => {
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
+  const [dossierDialogOpen, setDossierDialogOpen] = useState(false);
 
-  const handleDownloadDossier = () => {
-    const link = document.createElement('a');
-    link.href = '/Dossier_Actualizado.pdf';
-    link.download = 'Dossier_Inversion_Los_Patos.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const handleOpenDossier = () => {
+    setDossierDialogOpen(true);
   };
 
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <Header onOpenDossier={handleDownloadDossier} />
+      <Header onOpenDossier={handleOpenDossier} />
 
       {/* Main Content */}
       <main>
@@ -39,7 +36,7 @@ const Index = () => {
             const chatButton = document.querySelector('[aria-label="Abrir asistente de inversión"]') as HTMLButtonElement;
             if (chatButton) chatButton.click();
           }}
-          onOpenDossier={handleDownloadDossier}
+          onOpenDossier={handleOpenDossier}
         />
         <OpportunitySection />
         <AssetsSection />
@@ -50,7 +47,7 @@ const Index = () => {
         <WhyInvestSection />
         <TrustSection />
         <FinalCTASection 
-          onOpenDossier={handleDownloadDossier}
+          onOpenDossier={handleOpenDossier}
           onOpenContact={() => setContactDialogOpen(true)}
         />
       </main>
@@ -60,6 +57,11 @@ const Index = () => {
 
       {/* Dialogs */}
       
+      <DossierFormDialog
+        open={dossierDialogOpen}
+        onOpenChange={setDossierDialogOpen}
+      />
+
       <InvestorFormDialog 
         open={contactDialogOpen} 
         onOpenChange={setContactDialogOpen}

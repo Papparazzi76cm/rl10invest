@@ -147,6 +147,14 @@ export const en = {
     privacy: "Privacy Policy",
     legal: "Legal Notice",
   },
+  dossierForm: {
+    title: "Request investment dossier",
+    description: "Fill in your details to download the complete dossier with all financial and operational information.",
+    downloadButton: "Download dossier",
+    successToast: "Dossier downloading. Thank you for your interest!",
+    successTitle: "Dossier sent!",
+    successDesc: "The download has started. You will also receive the dossier in your email within 24 hours.",
+  },
   form: {
     requestDossier: "Request investment dossier",
     scheduleCall: "Schedule a confidential call",
