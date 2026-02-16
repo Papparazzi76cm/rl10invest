@@ -45,7 +45,7 @@ export function Footer() {
         <div className="pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/50">
           <p>© {currentYear} Los Patos Investment. {t.footer.allRights}</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-primary-foreground transition-colors">{t.footer.privacy}</a>
+            <a href="/privacidad" className="hover:text-primary-foreground transition-colors">{t.footer.privacy}</a>
             <a href="#" className="hover:text-primary-foreground transition-colors">{t.footer.legal}</a>
           </div>
         </div>
