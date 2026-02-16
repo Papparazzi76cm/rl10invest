@@ -5,6 +5,18 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
 };
 
+function escapeHtml(text: string): string {
+  if (!text) return '';
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
@@ -16,37 +28,76 @@ serve(async (req) => {
       throw new Error('RESEND_API_KEY is not configured');
     }
 
-    const { nombre, apellidos, email, telefono, perfil_inversor, mensaje, variant } = await req.json();
+    const body = await req.json();
+    const { nombre, apellidos, email, telefono, perfil_inversor, mensaje, variant } = body;
+
+    // Validate required fields exist and are strings
+    if (typeof nombre !== 'string' || typeof apellidos !== 'string' || typeof email !== 'string' || typeof telefono !== 'string') {
+      return new Response(JSON.stringify({ error: 'Missing or invalid required fields' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Validate lengths
+    if (nombre.length > 100 || apellidos.length > 100 || email.length > 254 || telefono.length > 30) {
+      return new Response(JSON.stringify({ error: 'Field length exceeded' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (mensaje && typeof mensaje === 'string' && mensaje.length > 2000) {
+      return new Response(JSON.stringify({ error: 'Message too long' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Validate email format
+    if (!EMAIL_REGEX.test(email)) {
+      return new Response(JSON.stringify({ error: 'Invalid email format' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     const tipoSolicitud = variant === 'dossier' ? 'Solicitud de Dossier' : 'Solicitud de Contacto';
 
+    const safeName = escapeHtml(nombre);
+    const safeApellidos = escapeHtml(apellidos);
+    const safeEmail = escapeHtml(email);
+    const safeTelefono = escapeHtml(telefono);
+    const safePerfil = escapeHtml(perfil_inversor || 'No especificado');
+    const safeMensaje = escapeHtml(mensaje || '');
+
     const htmlContent = `
-      <h2>Nuevo lead recibido: ${tipoSolicitud}</h2>
+      <h2>Nuevo lead recibido: ${escapeHtml(tipoSolicitud)}</h2>
       <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
         <tr style="border-bottom: 1px solid #eee;">
           <td style="padding: 8px; font-weight: bold; color: #555;">Nombre</td>
-          <td style="padding: 8px;">${nombre} ${apellidos}</td>
+          <td style="padding: 8px;">${safeName} ${safeApellidos}</td>
         </tr>
         <tr style="border-bottom: 1px solid #eee;">
           <td style="padding: 8px; font-weight: bold; color: #555;">Email</td>
-          <td style="padding: 8px;"><a href="mailto:${email}">${email}</a></td>
+          <td style="padding: 8px;"><a href="mailto:${encodeURIComponent(email)}">${safeEmail}</a></td>
         </tr>
         <tr style="border-bottom: 1px solid #eee;">
           <td style="padding: 8px; font-weight: bold; color: #555;">Teléfono</td>
-          <td style="padding: 8px;"><a href="tel:${telefono}">${telefono}</a></td>
+          <td style="padding: 8px;">${safeTelefono}</td>
         </tr>
         <tr style="border-bottom: 1px solid #eee;">
           <td style="padding: 8px; font-weight: bold; color: #555;">Perfil inversor</td>
-          <td style="padding: 8px;">${perfil_inversor || 'No especificado'}</td>
+          <td style="padding: 8px;">${safePerfil}</td>
         </tr>
-        ${mensaje ? `
+        ${safeMensaje ? `
         <tr style="border-bottom: 1px solid #eee;">
           <td style="padding: 8px; font-weight: bold; color: #555;">Mensaje</td>
-          <td style="padding: 8px;">${mensaje}</td>
+          <td style="padding: 8px;">${safeMensaje}</td>
         </tr>` : ''}
         <tr>
           <td style="padding: 8px; font-weight: bold; color: #555;">Tipo</td>
-          <td style="padding: 8px;">${tipoSolicitud}</td>
+          <td style="padding: 8px;">${escapeHtml(tipoSolicitud)}</td>
         </tr>
       </table>
     `;
@@ -60,7 +111,7 @@ serve(async (req) => {
       body: JSON.stringify({
         from: 'RL10 Invest <noreply@rl10invest.com>',
         to: ['info@rl10invest.com'],
-        subject: `[RL10 Invest] ${tipoSolicitud} - ${nombre} ${apellidos}`,
+        subject: `[RL10 Invest] ${escapeHtml(tipoSolicitud)} - ${safeName} ${safeApellidos}`,
         html: htmlContent,
       }),
     });
@@ -69,7 +120,10 @@ serve(async (req) => {
 
     if (!res.ok) {
       console.error('Resend API error:', data);
-      throw new Error(`Resend error: ${JSON.stringify(data)}`);
+      return new Response(JSON.stringify({ error: 'Failed to send notification' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
     return new Response(JSON.stringify({ success: true }), {
@@ -77,7 +131,7 @@ serve(async (req) => {
     });
   } catch (error) {
     console.error('Error sending notification:', error);
-    return new Response(JSON.stringify({ error: error.message }), {
+    return new Response(JSON.stringify({ error: 'Internal server error' }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
