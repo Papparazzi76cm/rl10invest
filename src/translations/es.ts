@@ -149,6 +149,14 @@ export const es: typeof en = {
     privacy: "Política de Privacidad",
     legal: "Aviso Legal",
   },
+  dossierForm: {
+    title: "Solicitar dossier de inversión",
+    description: "Rellena tus datos para descargar el dossier completo con toda la información financiera y operativa.",
+    downloadButton: "Descargar dossier",
+    successToast: "Dossier descargándose. ¡Gracias por tu interés!",
+    successTitle: "¡Dossier enviado!",
+    successDesc: "La descarga ha comenzado. También recibirás el dossier en tu email en las próximas 24 horas.",
+  },
   form: {
     requestDossier: "Solicitar dossier de inversión",
     scheduleCall: "Agendar llamada confidencial",
