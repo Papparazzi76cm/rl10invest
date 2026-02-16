@@ -46,7 +46,7 @@ export function Footer() {
           <p>© {currentYear} Los Patos Investment. {t.footer.allRights}</p>
           <div className="flex gap-6">
             <a href="/privacidad" className="hover:text-primary-foreground transition-colors">{t.footer.privacy}</a>
-            <a href="#" className="hover:text-primary-foreground transition-colors">{t.footer.legal}</a>
+            <a href="/aviso-legal" className="hover:text-primary-foreground transition-colors">{t.footer.legal}</a>
           </div>
         </div>
       </div>
