@@ -13,6 +13,7 @@ export const en = {
     badgeIncome: "Proven income",
     headline: "Holiday rental business for sale",
     headlineSub: "6 penthouses in Benalmádena",
+    salePrice: "Package sale price €1,500,000",
     subheadline: "Fully operational holiday rental business, 200 metres from the beach",
     stats: "Residencial Los Patos · €100,000+ annual revenue · Immediate continuity",
     ctaDossier: "Request investment dossier",

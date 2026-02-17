@@ -15,6 +15,7 @@ export const es: typeof en = {
     badgeIncome: "Ingresos demostrados",
     headline: "Negocio de alquiler vacacional en venta",
     headlineSub: "6 áticos en Benalmádena",
+    salePrice: "Precio de venta del conjunto 1.500.000 €",
     subheadline: "Negocio de alquiler vacacional totalmente operativo, a 200 metros de la playa",
     stats: "Residencial Los Patos · +100.000€ ingresos anuales · Continuidad inmediata",
     ctaDossier: "Solicitar dossier de inversión",
