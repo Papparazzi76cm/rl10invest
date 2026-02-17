@@ -38,6 +38,10 @@ export function HeroSection({ onOpenChat, onOpenDossier }: HeroSectionProps) {
           <span className="block text-sea-light mt-2">{t.hero.headlineSub}</span>
         </h1>
 
+        <p className="text-2xl md:text-3xl text-primary-foreground font-semibold mb-4 animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
+          {t.hero.salePrice}
+        </p>
+
         <p className="text-xl md:text-2xl text-primary-foreground/90 max-w-3xl mx-auto mb-4 animate-fade-in-up font-light" style={{ animationDelay: "0.2s" }}>
           {t.hero.subheadline}
         </p>
