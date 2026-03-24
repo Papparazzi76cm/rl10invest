@@ -34,10 +34,38 @@ serve(async (req) => {
   try {
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
     if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
+      console.error('LOVABLE_API_KEY is not configured');
+      return new Response(JSON.stringify({ message: 'Service temporarily unavailable. Please try again later.' }), {
+        status: 503,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
-    const { messages, language = 'en' } = await req.json();
+    const body = await req.json();
+    const { language = 'en' } = body;
+    let { messages } = body;
+
+    // Validate messages array
+    if (!Array.isArray(messages) || messages.length === 0 || messages.length > 20) {
+      return new Response(JSON.stringify({ message: 'Invalid request.' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Validate and sanitize each message
+    const validRoles = ['user', 'assistant'];
+    messages = messages.filter((m: any) =>
+      m && typeof m.role === 'string' && validRoles.includes(m.role) &&
+      typeof m.content === 'string' && m.content.length > 0 && m.content.length <= 500
+    ).map((m: any) => ({ role: m.role, content: m.content }));
+
+    if (messages.length === 0) {
+      return new Response(JSON.stringify({ message: 'Invalid request.' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     const langInstruction = language === 'es' 
       ? '\n\nIMPORTANT: Always respond in Spanish (Español).' 
