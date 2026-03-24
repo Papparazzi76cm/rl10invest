@@ -103,7 +103,6 @@ serve(async (req) => {
   } catch (error) {
     console.error('Error in investment-chat function:', error);
     return new Response(JSON.stringify({ 
-      error: error.message,
       message: 'Sorry, there was a problem processing your query. Please try again.'
     }), {
       status: 500,
