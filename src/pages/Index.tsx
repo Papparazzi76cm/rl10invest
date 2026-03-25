@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Building2, MapPin, ArrowRight, Mail, Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import heroMalaga from "@/assets/hero-malaga.jpg";
 
 const Index = () => {
   const { language, setLanguage, t } = useLanguage();
