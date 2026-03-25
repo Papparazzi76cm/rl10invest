@@ -40,15 +40,17 @@ const Index = () => {
       </header>
 
       {/* Hero */}
-      <section className="pt-32 pb-20 bg-background">
-        <div className="container-narrow text-center">
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground mb-6 leading-tight">
+      <section className="relative pt-32 pb-20 overflow-hidden">
+        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-80" style={{ backgroundImage: `url(${heroMalaga})` }} />
+        <div className="absolute inset-0 bg-primary/40" />
+        <div className="container-narrow text-center relative z-10">
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-primary-foreground mb-6 leading-tight">
             {t.home.headline}
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-4">
+          <p className="text-lg md:text-xl text-primary-foreground/85 max-w-2xl mx-auto mb-4">
             {t.home.subheadline}
           </p>
-          <p className="text-base text-muted-foreground max-w-xl mx-auto">
+          <p className="text-base text-primary-foreground/70 max-w-xl mx-auto">
             {t.home.description}
           </p>
         </div>
