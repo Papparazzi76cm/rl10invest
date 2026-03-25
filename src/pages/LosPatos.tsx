@@ -74,4 +74,4 @@ const LosPatos = () => {
   );
 };
 
-export default Index;
+export default LosPatos;
