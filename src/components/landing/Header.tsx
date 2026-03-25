@@ -127,6 +127,14 @@ export function Header({ onOpenDossier }: HeaderProps) {
                 {link.label}
               </a>
             ))}
+            <Link
+              to="/"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="text-foreground text-sm font-medium py-2 flex items-center gap-2"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Inicio
+            </Link>
             <button
               onClick={toggleLanguage}
               className="flex items-center gap-2 text-foreground text-sm font-medium py-2"

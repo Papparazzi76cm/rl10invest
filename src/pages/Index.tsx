@@ -120,7 +120,7 @@ const Index = () => {
       </section>
 
       {/* About */}
-      <section className="section-padding bg-sand-gradient">
+      <section className="section-padding bg-background">
         <div className="container-narrow max-w-3xl text-center">
           <span className="text-primary font-medium tracking-widest text-sm uppercase mb-4 block">
             {t.home.aboutLabel}
