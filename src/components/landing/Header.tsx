@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X, Globe, ArrowLeft } from "lucide-react";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 
 interface HeaderProps {
