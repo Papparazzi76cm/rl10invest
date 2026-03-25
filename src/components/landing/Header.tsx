@@ -69,6 +69,17 @@ export function Header({ onOpenDossier }: HeaderProps) {
 
         {/* CTA + Language Switcher */}
         <div className="hidden md:flex items-center gap-3">
+          <Link
+            to="/"
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 ${
+              isScrolled
+                ? "text-foreground bg-secondary hover:bg-secondary/80"
+                : "text-primary-foreground bg-primary-foreground/15 hover:bg-primary-foreground/25 backdrop-blur-sm"
+            }`}
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Inicio
+          </Link>
           <button
             onClick={toggleLanguage}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 ${
