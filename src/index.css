@@ -11,8 +11,8 @@
 
 @layer base {
   :root {
-    /* Core backgrounds */
-    --background: 40 33% 98%;
+    /* Core backgrounds - clean white/blue */
+    --background: 210 40% 98%;
     --foreground: 220 25% 15%;
 
     /* Cards and surfaces */
@@ -26,12 +26,12 @@
     --primary: 205 65% 35%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary: Warm sand */
-    --secondary: 35 40% 90%;
+    /* Secondary: Light sky blue */
+    --secondary: 205 30% 92%;
     --secondary-foreground: 220 25% 15%;
 
-    /* Muted: Soft limestone */
-    --muted: 40 25% 94%;
+    /* Muted: Soft blue-grey */
+    --muted: 210 25% 94%;
     --muted-foreground: 220 15% 45%;
 
     /* Accent: Mediterranean terracotta */
@@ -42,8 +42,8 @@
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 35 20% 88%;
-    --input: 35 20% 88%;
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
     --ring: 205 65% 35%;
 
     --radius: 0.5rem;
@@ -52,12 +52,12 @@
     --sea: 200 75% 50%;
     --sea-light: 200 60% 70%;
     --sea-dark: 205 65% 35%;
-    --sand: 35 40% 90%;
-    --sand-dark: 35 30% 75%;
-    --stone: 30 15% 60%;
-    --lime-white: 60 20% 98%;
+    --sand: 210 30% 92%;
+    --sand-dark: 210 20% 80%;
+    --stone: 210 15% 55%;
+    --lime-white: 210 20% 99%;
     --coastal-gradient: linear-gradient(135deg, hsl(200 60% 70%) 0%, hsl(205 65% 35%) 100%);
-    --sand-gradient: linear-gradient(180deg, hsl(40 33% 98%) 0%, hsl(35 40% 90%) 100%);
+    --sand-gradient: linear-gradient(180deg, hsl(210 40% 98%) 0%, hsl(210 30% 94%) 100%);
     --hero-overlay: linear-gradient(180deg, hsla(205, 65%, 20%, 0.4) 0%, hsla(205, 65%, 15%, 0.8) 100%);
     
     /* Shadows */
