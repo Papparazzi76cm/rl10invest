@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X, Globe, ArrowLeft } from "lucide-react";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 
 interface HeaderProps {
@@ -68,6 +69,17 @@ export function Header({ onOpenDossier }: HeaderProps) {
 
         {/* CTA + Language Switcher */}
         <div className="hidden md:flex items-center gap-3">
+          <Link
+            to="/"
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 ${
+              isScrolled
+                ? "text-foreground bg-secondary hover:bg-secondary/80"
+                : "text-primary-foreground bg-primary-foreground/15 hover:bg-primary-foreground/25 backdrop-blur-sm"
+            }`}
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Inicio
+          </Link>
           <button
             onClick={toggleLanguage}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 ${
@@ -115,6 +127,14 @@ export function Header({ onOpenDossier }: HeaderProps) {
                 {link.label}
               </a>
             ))}
+            <Link
+              to="/"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="text-foreground text-sm font-medium py-2 flex items-center gap-2"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Inicio
+            </Link>
             <button
               onClick={toggleLanguage}
               className="flex items-center gap-2 text-foreground text-sm font-medium py-2"
