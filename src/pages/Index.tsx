@@ -98,7 +98,7 @@ const Index = () => {
                 key={i}
                 className="bg-background rounded-lg shadow-soft overflow-hidden opacity-60"
               >
-                <div className="aspect-[4/3] bg-secondary flex items-center justify-center">
+                <div className="aspect-[4/3] bg-muted flex items-center justify-center">
                   <Building2 className="w-16 h-16 text-muted-foreground opacity-40" />
                 </div>
                 <div className="p-6">
