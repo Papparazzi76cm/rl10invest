@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Building2, MapPin, ArrowRight, Mail, Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import heroMalaga from "@/assets/hero-malaga.jpg";
+import terraceMain from "@/assets/terrace-main.jpg";
 
 const Index = () => {
   const { language, setLanguage, t } = useLanguage();
@@ -74,8 +75,8 @@ const Index = () => {
               to="/lospatos"
               className="group bg-background rounded-lg shadow-soft overflow-hidden card-interactive"
             >
-              <div className="aspect-[4/3] bg-coastal-gradient flex items-center justify-center">
-                <Building2 className="w-16 h-16 text-primary-foreground opacity-80" />
+              <div className="aspect-[4/3] overflow-hidden">
+                <img src={terraceMain} alt="Terraza privada Residencial Los Patos" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
               </div>
               <div className="p-6">
                 <div className="flex items-center gap-2 text-muted-foreground text-sm mb-2">
