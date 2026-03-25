@@ -39,7 +39,7 @@ const Index = () => {
       </header>
 
       {/* Hero */}
-      <section className="pt-32 pb-20 bg-sand-gradient">
+      <section className="pt-32 pb-20 bg-background">
         <div className="container-narrow text-center">
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground mb-6 leading-tight">
             {t.home.headline}
