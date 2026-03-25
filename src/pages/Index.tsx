@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Building2, MapPin, ArrowRight, Mail, Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import heroMalaga from "@/assets/hero-malaga.jpg";
+import terraceMain from "@/assets/terrace-main.jpg";
 
 const Index = () => {
   const { language, setLanguage, t } = useLanguage();
