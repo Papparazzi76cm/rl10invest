@@ -15,7 +15,7 @@ import { InvestorFormDialog } from "@/components/landing/InvestorFormDialog";
 import { DossierFormDialog } from "@/components/landing/DossierFormDialog";
 import { AIChatWidget } from "@/components/landing/AIChatWidget";
 
-const Index = () => {
+const LosPatos = () => {
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
   const [dossierDialogOpen, setDossierDialogOpen] = useState(false);
 
