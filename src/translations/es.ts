@@ -325,6 +325,7 @@ export const es: typeof en = {
     description: "Identificamos, adquirimos y gestionamos activos inmobiliarios con rentabilidad demostrada para que inviertas con confianza.",
     propertiesLabel: "Portfolio",
     propertiesTitle: "Oportunidades de inversión",
+    villaDesc: "Espectacular mansión de 1.030 m² con piscina, jardín tropical y garaje para 18 vehículos. Cerca del aeropuerto de Málaga.",
     losPatosDesc: "6 áticos con licencia turística activa e ingresos demostrados. Negocio de alquiler vacacional totalmente operativo.",
     viewDetails: "Ver detalles",
     comingSoon: "Próximamente",

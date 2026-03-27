@@ -323,6 +323,7 @@ export const en = {
     description: "We identify, acquire and manage real estate assets with proven profitability so you can invest with confidence.",
     propertiesLabel: "Portfolio",
     propertiesTitle: "Investment opportunities",
+    villaDesc: "Spectacular 1,030 m² mansion with pool, tropical garden and garage for 18 vehicles. Near Málaga airport.",
     losPatosDesc: "6 penthouses with active tourist licence and proven income. Fully operational holiday rental business.",
     viewDetails: "View details",
     comingSoon: "Coming soon",
