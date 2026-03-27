@@ -13,7 +13,7 @@ export function VillaLocationSection() {
     { icon: ShoppingBag, title: t.villa.location.shopping, desc: t.villa.location.shoppingDesc },
     { icon: Building2, title: t.villa.location.malaga, desc: t.villa.location.malagaDesc },
     { icon: MapPin, title: t.villa.location.marbella, desc: t.villa.location.marbellaDesc },
-    { icon: Palmtree, title: t.villa.location.torremolinos, desc: t.villa.location.torremolinosDesc },
+    { icon: Sun, title: t.villa.location.torremolinos, desc: t.villa.location.torremolinosDesc },
   ];
 
   return (
