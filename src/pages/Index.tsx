@@ -97,29 +97,50 @@ const Index = () => {
               </div>
             </Link>
 
-            {/* Coming Soon Cards */}
-            {[1, 2].map((i) => (
-              <div
-                key={i}
-                className="bg-background rounded-lg shadow-soft overflow-hidden opacity-60"
-              >
-                <div className="aspect-[4/3] bg-muted flex items-center justify-center">
-                  <Building2 className="w-16 h-16 text-muted-foreground opacity-40" />
+            {/* Gran Villa Property Card */}
+            <Link
+              to="/villa-malaga"
+              className="group bg-background rounded-lg shadow-soft overflow-hidden card-interactive"
+            >
+              <div className="aspect-[4/3] overflow-hidden">
+                <img src={villaAerial} alt="Vista aérea Gran Villa Málaga" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              </div>
+              <div className="p-6">
+                <div className="flex items-center gap-2 text-muted-foreground text-sm mb-2">
+                  <MapPin className="w-4 h-4" />
+                  Málaga, Costa del Sol
                 </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-2 text-muted-foreground text-sm mb-2">
-                    <MapPin className="w-4 h-4" />
-                    Costa del Sol
-                  </div>
-                  <h3 className="font-serif text-xl text-foreground mb-2">
-                    {t.home.comingSoon}
-                  </h3>
-                  <p className="text-muted-foreground text-sm">
-                    {t.home.comingSoonDesc}
-                  </p>
+                <h3 className="font-serif text-xl text-foreground mb-2">
+                  Gran Villa Málaga
+                </h3>
+                <p className="text-muted-foreground text-sm mb-4">
+                  {t.home.villaDesc}
+                </p>
+                <div className="flex items-center text-primary font-medium text-sm group-hover:gap-3 gap-2 transition-all">
+                  {t.home.viewDetails}
+                  <ArrowRight className="w-4 h-4" />
                 </div>
               </div>
-            ))}
+            </Link>
+
+            {/* Coming Soon Card */}
+            <div className="bg-background rounded-lg shadow-soft overflow-hidden opacity-60">
+              <div className="aspect-[4/3] bg-muted flex items-center justify-center">
+                <Building2 className="w-16 h-16 text-muted-foreground opacity-40" />
+              </div>
+              <div className="p-6">
+                <div className="flex items-center gap-2 text-muted-foreground text-sm mb-2">
+                  <MapPin className="w-4 h-4" />
+                  Costa del Sol
+                </div>
+                <h3 className="font-serif text-xl text-foreground mb-2">
+                  {t.home.comingSoon}
+                </h3>
+                <p className="text-muted-foreground text-sm">
+                  {t.home.comingSoonDesc}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
