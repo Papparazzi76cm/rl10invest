@@ -1,0 +1,68 @@
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { FileText, MessageCircle, BedDouble, Maximize, ShieldCheck } from "lucide-react";
+import heroImage from "@/assets/villa-aerial.png";
+import { useLanguage } from "@/contexts/LanguageContext";
+
+interface VillaHeroSectionProps {
+  onOpenChat: () => void;
+  onOpenContact: () => void;
+}
+
+export function VillaHeroSection({ onOpenChat, onOpenContact }: VillaHeroSectionProps) {
+  const { t } = useLanguage();
+
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${heroImage})` }} />
+      <div className="absolute inset-0 bg-hero-overlay" />
+
+      <div className="relative z-10 container-narrow text-center py-20">
+        <div className="flex flex-wrap justify-center gap-3 mb-8 animate-fade-in">
+          <Badge variant="outline" className="bg-card/90 border-card text-foreground px-4 py-2 text-sm font-medium backdrop-blur-sm">
+            <BedDouble className="w-4 h-4 mr-2 text-primary" />
+            {t.villa.hero.badgeRooms}
+          </Badge>
+          <Badge variant="outline" className="bg-card/90 border-card text-foreground px-4 py-2 text-sm font-medium backdrop-blur-sm">
+            <Maximize className="w-4 h-4 mr-2 text-primary" />
+            {t.villa.hero.badgePlot}
+          </Badge>
+          <Badge variant="outline" className="bg-card/90 border-card text-foreground px-4 py-2 text-sm font-medium backdrop-blur-sm">
+            <ShieldCheck className="w-4 h-4 mr-2 text-primary" />
+            {t.villa.hero.badgeSecurity}
+          </Badge>
+        </div>
+
+        <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-primary-foreground mb-6 animate-fade-in-up leading-tight">
+          {t.villa.hero.headline}
+          <span className="block text-sea-light mt-2">{t.villa.hero.headlineSub}</span>
+        </h1>
+
+        <p className="text-xl md:text-2xl text-primary-foreground/90 max-w-3xl mx-auto mb-4 animate-fade-in-up font-light" style={{ animationDelay: "0.15s" }}>
+          {t.villa.hero.subheadline}
+        </p>
+
+        <p className="text-lg text-sea-light font-medium mb-10 animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
+          {t.villa.hero.stats}
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: "0.35s" }}>
+          <Button size="lg" onClick={onOpenContact} className="bg-card text-foreground hover:bg-card/90 text-lg px-8 py-6 shadow-elevated">
+            <FileText className="w-5 h-5 mr-2" />
+            {t.villa.hero.ctaInfo}
+          </Button>
+          <Button size="lg" variant="outline" onClick={onOpenChat} className="border-primary-foreground/50 bg-foreground/40 text-primary-foreground hover:bg-foreground/60 text-lg px-8 py-6 backdrop-blur-sm">
+            <MessageCircle className="w-5 h-5 mr-2" />
+            {t.villa.hero.ctaChat}
+          </Button>
+        </div>
+      </div>
+
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
+        <div className="w-6 h-10 border-2 border-primary-foreground/40 rounded-full flex justify-center pt-2">
+          <div className="w-1 h-3 bg-primary-foreground/60 rounded-full animate-pulse" />
+        </div>
+      </div>
+    </section>
+  );
+}
