@@ -1,4 +1,4 @@
-import { Plane, Umbrella, Flag, ShoppingBag, Building2, Palmtree, MapPin } from "lucide-react";
+import { Plane, Umbrella, Flag, ShoppingBag, Building2, Sun, MapPin } from "lucide-react";
 import villaLocation from "@/assets/villa-location.png";
 import { ScrollReveal } from "@/hooks/useScrollReveal";
 import { useLanguage } from "@/contexts/LanguageContext";
