@@ -4,6 +4,7 @@ import { Building2, MapPin, ArrowRight, Mail, Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import heroMalaga from "@/assets/hero-malaga.jpg";
 import terraceMain from "@/assets/terrace-main.jpg";
+import villaAerial from "@/assets/villa-aerial.png";
 
 const Index = () => {
   const { language, setLanguage, t } = useLanguage();
