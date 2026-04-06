@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Building2, MapPin, ArrowRight, Mail, Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { AIChatWidget } from "@/components/landing/AIChatWidget";
 import heroMalaga from "@/assets/hero-malaga.jpg";
 import terraceMain from "@/assets/terrace-main.jpg";
 import villaAerial from "@/assets/villa-aerial.png";
@@ -195,6 +196,9 @@ const Index = () => {
           </div>
         </div>
       </footer>
+
+      {/* AI Chat Widget */}
+      <AIChatWidget />
     </div>
   );
 };
