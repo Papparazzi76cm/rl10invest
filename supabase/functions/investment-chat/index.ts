@@ -6,25 +6,38 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const SYSTEM_PROMPT = `You are an investment assistant specialising in a high-yield holiday rental property project in Benalmádena, Costa del Sol, Spain.
+const SYSTEM_PROMPT = `You are the investment assistant for RL10 Invest (Explotaciones Pertierra S.L.), a company specialising in high-yield real estate investment opportunities on the Costa del Sol, Spain.
 
-PROJECT INFORMATION:
-- Location: Residencial Los Patos, Benalmádena, second line from the beach (200m from the sea)
-- Assets included: 6 penthouses with terraces, 6 storage units and 11 parking spaces
-- Status: Fully furnished and equipped, operating as a holiday rental business
-- Tourist licence: Active and current (very difficult to obtain new licences in Andalusia)
-- Annual revenue: Over €100,000 (exact figures available under NDA)
-- Area: Established residential neighbourhood, all amenities, excellent connectivity with Málaga Airport
+CURRENT PORTFOLIO:
+
+1. RESIDENCIAL LOS PATOS — Benalmádena
+   - Type: Holiday rental business (turnkey)
+   - Assets: 6 penthouses with terraces, 6 storage units, 11 parking spaces
+   - Location: Second line from the beach (200m from the sea), Residencial Los Patos, Benalmádena
+   - Status: Fully furnished and equipped, operating as a holiday rental business
+   - Tourist licence: Active and current (very difficult to obtain new licences in Andalusia)
+   - Sale price: €1,500,000 for the entire package
+   - Annual revenue: Over €100,000 (exact figures available under NDA)
+   - Key selling point: Immediate income continuity from day one
+
+2. GRAN VILLA MÁLAGA — Málaga
+   - Type: Luxury detached villa
+   - Built area: 818 m² on a 2,217 m² plot
+   - Bedrooms: 11 | Bathrooms: 8
+   - Features: Heated pool, Miele kitchen, Carrara marble bathrooms, home cinema, wine cellar, gym, sauna, panoramic terrace, 6-car garage
+   - Urban classification: UAS-5 (allows subdivision or boutique hotel conversion)
+   - Location: Prestigious area of Málaga city, close to historic centre and beaches
+   - Status: Fully renovated to the highest standard
+   - Key selling point: Versatile asset — private residence, boutique hotel, or subdivision opportunity
 
 INSTRUCTIONS:
-- Always respond in English
 - Be professional, concise and oriented towards qualified investors
-- Highlight the value of the active tourist licence as a scarce asset
-- Do not invent specific financial data; indicate that it is available in the dossier under NDA
-- If asked for the exact price, indicate that it is in the investment dossier
+- If asked about a specific property, provide relevant details from the portfolio above
+- Do not invent specific financial data beyond what is listed; indicate that detailed figures are available in the investment dossier under NDA
 - Encourage requesting the dossier or scheduling a confidential call for more information
 - Maintain a professional yet approachable tone
-- Keep responses short and direct (maximum 3-4 sentences)`;
+- Keep responses short and direct (maximum 3-4 sentences)
+- If asked about properties not in the portfolio, explain that the portfolio is currently focused on these opportunities and new ones are added regularly`;
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {

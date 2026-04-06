@@ -13,7 +13,7 @@ import { FinalCTASection } from "@/components/landing/FinalCTASection";
 import { Footer } from "@/components/landing/Footer";
 import { InvestorFormDialog } from "@/components/landing/InvestorFormDialog";
 import { DossierFormDialog } from "@/components/landing/DossierFormDialog";
-import { AIChatWidget } from "@/components/landing/AIChatWidget";
+
 
 const LosPatos = () => {
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
@@ -68,8 +68,6 @@ const LosPatos = () => {
         variant="contact"
       />
 
-      {/* AI Chat Widget */}
-      <AIChatWidget />
     </div>
   );
 };
