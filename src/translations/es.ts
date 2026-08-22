@@ -332,7 +332,7 @@ export const es: typeof en = {
     comingSoonDesc: "Nuevas oportunidades de inversión en la Costa del Sol. Mantente informado.",
     aboutLabel: "Sobre nosotros",
     aboutTitle: "¿Quién es RL10 Invest?",
-    aboutText1: "RL10 Invest es una marca de Explotaciones Pertierra S.L., especializada en inversión inmobiliaria de alto rendimiento en la Costa del Sol.",
+    aboutText1: "RL10 Invest está especializada en inversión inmobiliaria de alto rendimiento en la Costa del Sol.",
     aboutText2: "Nos centramos en propiedades llave en mano con licencia turística e ingresos demostrados, ofreciendo al inversor un activo tangible, rentable y con gestión integral.",
     contactTitle: "¿Te interesa?",
     contactText: "Contacta con nosotros para más información sobre nuestras oportunidades de inversión.",
