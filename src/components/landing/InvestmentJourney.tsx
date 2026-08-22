@@ -174,7 +174,7 @@ export function InvestmentJourney({ onOpenDossier }: InvestmentJourneyProps) {
 
               <div className="lp-unlocked-actions">
                 <a className="lp-button lp-button-primary" href="#simulador">{es ? "Calcular mi escenario" : "Calculate my scenario"} <ArrowRight size={17} /></a>
-                <button type="button" className="lp-button lp-button-outline" onClick={onOpenDossier}>{es ? "Solicitar dossier" : "Request the dossier"}</button>
+                <button type="button" className="lp-button lp-button-outline" onClick={onOpenDossier}>{es ? "Ver dossier completo" : "View the complete dossier"}</button>
               </div>
               <button type="button" className="lp-back-link" onClick={() => setStep(0)}><ArrowLeft size={16} /> {es ? "Cambiar mis respuestas" : "Change my answers"}</button>
             </div>
