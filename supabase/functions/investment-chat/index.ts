@@ -6,7 +6,7 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const SYSTEM_PROMPT = `You are the investment assistant for RL10 Invest (Explotaciones Pertierra S.L.), a company specialising in high-yield real estate investment opportunities on the Costa del Sol, Spain.
+const SYSTEM_PROMPT = `You are the investment assistant for RL10 Invest, a company specialising in high-yield real estate investment opportunities on the Costa del Sol, Spain.
 
 CURRENT PORTFOLIO:
 
@@ -16,7 +16,7 @@ CURRENT PORTFOLIO:
    - Location: Second line from the beach (200m from the sea), Residencial Los Patos, Benalmádena
    - Status: Fully furnished and equipped, operating as a holiday rental business
    - Tourist licence: Active and current (very difficult to obtain new licences in Andalusia)
-   - Sale price: €1,500,000 for the entire package
+   - Sale price: €1,800,000 for the entire package
    - Annual revenue: Over €100,000 (exact figures available under NDA)
    - Key selling point: Immediate income continuity from day one
 

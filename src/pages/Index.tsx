@@ -189,7 +189,7 @@ const Index = () => {
       {/* Footer */}
       <footer className="bg-foreground text-primary-foreground py-8">
         <div className="container-narrow flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/50">
-          <p>© {new Date().getFullYear()} RL10 Invest — Explotaciones Pertierra S.L.</p>
+          <p>© {new Date().getFullYear()} RL10 Invest</p>
           <div className="flex gap-6">
             <Link to="/privacidad" className="hover:text-primary-foreground transition-colors">
               {t.home.privacy}

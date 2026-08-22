@@ -17,16 +17,14 @@ const PrivacyPolicy = () => {
           <section>
             <h2 className="text-lg font-semibold text-foreground">1. Responsable del tratamiento</h2>
             <ul className="list-none space-y-1 pl-0">
-              <li><strong>Razón social:</strong> Explotaciones Pertierra S.L.</li>
-              <li><strong>CIF:</strong> B-10658847</li>
-              <li><strong>Domicilio social:</strong> C/ Cefeo 7, Bloque F, puerta 4, 29660 Marbella (Málaga)</li>
+              <li><strong>Nombre comercial:</strong> RL10 Invest</li>
               <li><strong>Email de contacto:</strong> info@rl10invest.com</li>
             </ul>
           </section>
 
           <section>
             <h2 className="text-lg font-semibold text-foreground">2. Finalidad del tratamiento de datos</h2>
-            <p>En Explotaciones Pertierra S.L. tratamos la información que nos facilitan las personas interesadas con las siguientes finalidades:</p>
+            <p>En RL10 Invest tratamos la información que nos facilitan las personas interesadas con las siguientes finalidades:</p>
             <ul className="list-disc pl-5 space-y-1">
               <li>Gestionar las solicitudes de información y contacto realizadas a través del sitio web.</li>
               <li>Enviar el dossier de inversión solicitado por el usuario.</li>
@@ -84,7 +82,7 @@ const PrivacyPolicy = () => {
 
           <section>
             <h2 className="text-lg font-semibold text-foreground">8. Medidas de seguridad</h2>
-            <p>Explotaciones Pertierra S.L. ha adoptado las medidas técnicas y organizativas necesarias para garantizar la seguridad e integridad de los datos de carácter personal, así como para evitar su alteración, pérdida, tratamiento o acceso no autorizado.</p>
+            <p>RL10 Invest ha adoptado las medidas técnicas y organizativas necesarias para garantizar la seguridad e integridad de los datos de carácter personal, así como para evitar su alteración, pérdida, tratamiento o acceso no autorizado.</p>
           </section>
 
           <section>
@@ -94,7 +92,7 @@ const PrivacyPolicy = () => {
 
           <section>
             <h2 className="text-lg font-semibold text-foreground">10. Modificaciones</h2>
-            <p>Explotaciones Pertierra S.L. se reserva el derecho a modificar la presente política de privacidad para adaptarla a novedades legislativas o jurisprudenciales. En dichos supuestos, se anunciará en esta página los cambios introducidos con razonable antelación a su puesta en práctica.</p>
+            <p>RL10 Invest se reserva el derecho a modificar la presente política de privacidad para adaptarla a novedades legislativas o jurisprudenciales. En dichos supuestos, se anunciará en esta página los cambios introducidos con razonable antelación a su puesta en práctica.</p>
           </section>
 
           <p className="text-xs text-foreground/50 pt-4 border-t border-border">
