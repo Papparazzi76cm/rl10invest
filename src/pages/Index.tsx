@@ -91,6 +91,10 @@ const Index = () => {
                 <p className="text-muted-foreground text-sm mb-4">
                   {t.home.losPatosDesc}
                 </p>
+                <div className="mb-4 flex items-center justify-between rounded-md border border-primary/15 bg-primary/5 px-3 py-2">
+                  <span className="font-semibold text-primary">1.800.000 €</span>
+                  <span className="text-xs text-muted-foreground">{language === "es" ? "Venta conjunta" : "Portfolio sale"}</span>
+                </div>
                 <div className="flex items-center text-primary font-medium text-sm group-hover:gap-3 gap-2 transition-all">
                   {t.home.viewDetails}
                   <ArrowRight className="w-4 h-4" />
