@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import LosPatos from "./pages/LosPatos";
 import InvestmentLanding from "./pages/InvestmentLanding";
 import GranVilla from "./pages/GranVilla";
+import VillaInvestmentLanding from "./pages/VillaInvestmentLanding";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import LegalNotice from "./pages/LegalNotice";
 import NotFound from "./pages/NotFound";
@@ -38,6 +39,7 @@ const App = () => (
             <Route path="/lospatos" element={<LosPatos />} />
             <Route path="/lospatos/inversion" element={<InvestmentLanding />} />
             <Route path="/villa-malaga" element={<GranVilla />} />
+            <Route path="/villa-malaga/inversion" element={<VillaInvestmentLanding />} />
             <Route path="/privacidad" element={<PrivacyPolicy />} />
             <Route path="/aviso-legal" element={<LegalNotice />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
