@@ -229,4 +229,92 @@
   @keyframes fade-in {
     to { opacity: 1; transform: translateY(0); }
   }
+
+  /* Home contrast fixes for photo-backed sections.
+     These selectors intentionally repair the custom opacity utilities used by the home
+     and keep the mobile experience legible over bright photography. */
+  .via-foreground\/72 {
+    --tw-gradient-via: hsl(var(--foreground) / 0.78) var(--tw-gradient-via-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to);
+  }
+
+  .to-primary\/45 {
+    --tw-gradient-to: hsl(var(--primary) / 0.62) var(--tw-gradient-to-position);
+  }
+
+  .bg-card\/92 {
+    background-color: hsl(214 52% 18% / 0.92) !important;
+    border-color: hsl(var(--primary-foreground) / 0.34) !important;
+    box-shadow: 0 24px 60px -18px hsl(220 50% 8% / 0.55);
+  }
+
+  .bg-card\/92 .text-foreground {
+    color: hsl(var(--primary-foreground)) !important;
+  }
+
+  .bg-card\/92 .text-muted-foreground {
+    color: hsl(var(--primary-foreground) / 0.82) !important;
+  }
+
+  .bg-card\/92 .bg-primary\/10 {
+    background-color: hsl(var(--primary) / 0.38) !important;
+  }
+
+  .bg-card\/92 .text-primary {
+    color: hsl(var(--sea-light)) !important;
+  }
+
+  a[href="#servicios"] button {
+    background-color: hsl(var(--foreground) / 0.46) !important;
+    border-color: hsl(var(--primary-foreground) / 0.58) !important;
+    color: hsl(var(--primary-foreground)) !important;
+    box-shadow: 0 8px 24px -12px hsl(220 50% 8% / 0.7);
+  }
+
+  a[href="#servicios"] button:hover {
+    background-color: hsl(var(--foreground) / 0.62) !important;
+  }
+
+  .bg-foreground\/82 {
+    background-color: hsl(var(--foreground) / 0.84) !important;
+  }
+
+  .bg-foreground\/82 + .container-narrow .text-primary-foreground\/75 {
+    color: hsl(var(--primary-foreground) / 0.94) !important;
+  }
+
+  .bg-foreground\/82 + .container-narrow .text-primary-foreground\/80 {
+    color: hsl(var(--primary-foreground) / 0.96) !important;
+  }
+
+  .text-primary-foreground\/78 {
+    color: hsl(var(--primary-foreground) / 0.86) !important;
+  }
+
+  .text-primary-foreground\/68 {
+    color: hsl(var(--primary-foreground) / 0.78) !important;
+  }
+
+  .border-primary-foreground\/12 {
+    border-color: hsl(var(--primary-foreground) / 0.2) !important;
+  }
+
+  .h-13 { height: 3.25rem; }
+  .w-13 { width: 3.25rem; }
+
+  @media (max-width: 767px) {
+    .bg-card\/92 {
+      background-color: hsl(214 52% 16% / 0.94) !important;
+      backdrop-filter: blur(14px);
+    }
+
+    .bg-foreground\/82 {
+      background: linear-gradient(
+        90deg,
+        hsl(var(--foreground) / 0.94) 0%,
+        hsl(var(--foreground) / 0.84) 62%,
+        hsl(var(--foreground) / 0.64) 100%
+      ) !important;
+    }
+  }
 }
