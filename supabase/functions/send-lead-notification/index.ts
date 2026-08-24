@@ -47,7 +47,6 @@ serve(async (req) => {
   }
 
   try {
-    // Rate limit by IP
     const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
                      req.headers.get('cf-connecting-ip') || 'unknown';
     if (isRateLimited(clientIp)) {
@@ -56,6 +55,7 @@ serve(async (req) => {
         headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': '600' },
       });
     }
+
     const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
     if (!RESEND_API_KEY) {
       throw new Error('RESEND_API_KEY is not configured');
@@ -64,7 +64,6 @@ serve(async (req) => {
     const body = await req.json();
     const { nombre, apellidos, email, telefono, perfil_inversor, mensaje, variant } = body;
 
-    // Validate required fields exist and are strings
     if (typeof nombre !== 'string' || typeof apellidos !== 'string' || typeof email !== 'string' || typeof telefono !== 'string') {
       return new Response(JSON.stringify({ error: 'Missing or invalid required fields' }), {
         status: 400,
@@ -72,7 +71,6 @@ serve(async (req) => {
       });
     }
 
-    // Validate lengths
     if (nombre.length > 100 || apellidos.length > 100 || email.length > 254 || telefono.length > 30) {
       return new Response(JSON.stringify({ error: 'Field length exceeded' }), {
         status: 400,
@@ -87,7 +85,6 @@ serve(async (req) => {
       });
     }
 
-    // Validate email format
     if (!EMAIL_REGEX.test(email)) {
       return new Response(JSON.stringify({ error: 'Invalid email format' }), {
         status: 400,
@@ -95,7 +92,13 @@ serve(async (req) => {
       });
     }
 
-    const tipoSolicitud = variant === 'dossier' ? 'Solicitud de Dossier' : 'Solicitud de Contacto';
+    const isOwnerAsset = variant === 'owner_asset';
+    const tipoSolicitud = isOwnerAsset
+      ? 'Propietario / activo vacacional en bloque'
+      : variant === 'dossier'
+        ? 'Solicitud de Dossier'
+        : 'Solicitud de Contacto';
+    const profileLabel = isOwnerAsset ? 'Activo y objetivo' : 'Perfil inversor';
 
     const safeName = escapeHtml(nombre);
     const safeApellidos = escapeHtml(apellidos);
@@ -120,7 +123,7 @@ serve(async (req) => {
           <td style="padding: 8px;">${safeTelefono}</td>
         </tr>
         <tr style="border-bottom: 1px solid #eee;">
-          <td style="padding: 8px; font-weight: bold; color: #555;">Perfil inversor</td>
+          <td style="padding: 8px; font-weight: bold; color: #555;">${escapeHtml(profileLabel)}</td>
           <td style="padding: 8px;">${safePerfil}</td>
         </tr>
         ${safeMensaje ? `
