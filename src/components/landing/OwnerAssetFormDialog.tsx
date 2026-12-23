@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Building2, CheckCircle2, Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { saveInvestorLead } from "@/lib/investor-leads";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface OwnerAssetFormDialogProps {
@@ -115,11 +116,11 @@ export function OwnerAssetFormDialog({ open, onOpenChange }: OwnerAssetFormDialo
         perfil_inversor: `Activo: ${assetType} | Unidades: ${units} | Ubicación: ${location} | Objetivo: ${objective}`,
         mensaje: (formData.get("mensaje") as string) || null,
         variant: "owner_asset",
-        accept_nda: acceptPrivacy,
+        accept_nda: false,
+        accept_privacy: acceptPrivacy,
       };
 
-      const { error } = await supabase.from("investor_leads").insert(leadData);
-      if (error) throw error;
+      await saveInvestorLead(leadData);
 
       supabase.functions
         .invoke("send-lead-notification", { body: leadData })

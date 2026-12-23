@@ -6,6 +6,8 @@ import { Label } from "@/components/ui/label";
 import { FileText, Loader2, CheckCircle2, Download } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { saveInvestorLead } from "@/lib/investor-leads";
+import { LeadPrivacyConsent } from "./LeadPrivacyConsent";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface DossierFormDialogProps {
@@ -21,8 +23,9 @@ export function DossierFormDialog({ open, onOpenChange }: DossierFormDialogProps
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [telefono, setTelefono] = useState("");
+  const [acceptPrivacy, setAcceptPrivacy] = useState(false);
 
-  const isFormValid = nombre.trim() !== "" && email.trim() !== "" && telefono.trim() !== "";
+  const isFormValid = nombre.trim() !== "" && email.trim() !== "" && telefono.trim() !== "" && acceptPrivacy;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,10 +39,10 @@ export function DossierFormDialog({ open, onOpenChange }: DossierFormDialogProps
         email,
         telefono,
         variant: "dossier",
-        accept_nda: true,
+        accept_nda: false,
+        accept_privacy: acceptPrivacy,
       };
-      const { error } = await supabase.from("investor_leads").insert(leadData);
-      if (error) throw error;
+      await saveInvestorLead(leadData);
 
       supabase.functions.invoke("send-lead-notification", { body: leadData }).catch((err) => console.error("Email notification error:", err));
 
@@ -67,6 +70,7 @@ export function DossierFormDialog({ open, onOpenChange }: DossierFormDialogProps
     setNombre("");
     setEmail("");
     setTelefono("");
+    setAcceptPrivacy(false);
     onOpenChange(false);
   };
 
@@ -130,6 +134,8 @@ export function DossierFormDialog({ open, onOpenChange }: DossierFormDialogProps
               placeholder="+34 600 000 000"
             />
           </div>
+
+          <LeadPrivacyConsent id="dossier-privacy" checked={acceptPrivacy} onChange={setAcceptPrivacy} />
 
           <Button
             type="submit"

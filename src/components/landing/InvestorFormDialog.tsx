@@ -8,6 +8,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { FileText, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { saveInvestorLead } from "@/lib/investor-leads";
+import { LeadPrivacyConsent } from "./LeadPrivacyConsent";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface InvestorFormDialogProps {
@@ -20,12 +22,17 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [acceptNda, setAcceptNda] = useState(false);
-  const { t } = useLanguage();
+  const [acceptPrivacy, setAcceptPrivacy] = useState(false);
+  const { t, language } = useLanguage();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!acceptNda) {
       toast.error(t.form.ndaError);
+      return;
+    }
+    if (!acceptPrivacy) {
+      toast.error(language === "es" ? "Debes aceptar la política de privacidad." : "Please accept the privacy policy.");
       return;
     }
     const formData = new FormData(e.currentTarget);
@@ -39,10 +46,10 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
         perfil_inversor: (formData.get('perfil') as string) || null,
         mensaje: (formData.get('mensaje') as string) || null,
         variant,
-        accept_nda: acceptNda
+        accept_nda: acceptNda,
+        accept_privacy: acceptPrivacy
       };
-      const { error } = await supabase.from('investor_leads').insert(leadData);
-      if (error) throw error;
+      await saveInvestorLead(leadData);
       supabase.functions.invoke('send-lead-notification', { body: leadData }).catch((err) => console.error('Email notification error:', err));
       setIsSubmitted(true);
       toast.success(variant === "dossier" ? t.form.successToastDossier : t.form.successToastContact);
@@ -57,6 +64,7 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
   const handleClose = () => {
     setIsSubmitted(false);
     setAcceptNda(false);
+    setAcceptPrivacy(false);
     onOpenChange(false);
   };
 
@@ -132,7 +140,9 @@ export function InvestorFormDialog({ open, onOpenChange, variant }: InvestorForm
             </Label>
           </div>
 
-          <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
+          <LeadPrivacyConsent id="investor-privacy" checked={acceptPrivacy} onChange={setAcceptPrivacy} />
+
+          <Button type="submit" className="w-full" size="lg" disabled={isSubmitting || !acceptNda || !acceptPrivacy}>
             {isSubmitting ? (
               <><Loader2 className="w-4 h-4 mr-2 animate-spin" />{t.form.sending}</>
             ) : (
